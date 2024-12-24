@@ -8,6 +8,7 @@ import TabNavigator from './navigation/TabNavigator';
 import './config/firebase';
 import HomeScreen from './screens/HomeScreen';
 import CameraScreen from './screens/CameraScreen';
+import ImageDetailScreen from './screens/ImageDetailScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -47,6 +48,20 @@ export default function App() {
           />
           <Stack.Screen name="Home" component={HomeScreen} />
           <Stack.Screen name="Camera" component={CameraScreen} options={{ headerShown: false }} />
+          <Stack.Screen 
+            name="ImageDetail" 
+            component={ImageDetailScreen}
+            options={{
+              title: 'Image Details',
+              headerStyle: {
+                backgroundColor: '#8B5CF6',
+              },
+              headerTintColor: '#fff',
+              headerTitleStyle: {
+                fontWeight: 'bold',
+              },
+            }}
+          />
         </Stack.Navigator>
       </NavigationContainer>
     </GestureHandlerRootView>

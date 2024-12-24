@@ -2,6 +2,7 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StyleSheet } from 'react-native';
 import HomeScreen from '../screens/HomeScreen';
+import HistoryScreen from '../screens/HistoryScreen';
 import { Feather } from '@expo/vector-icons';
 import { getAuth, signOut } from 'firebase/auth';
 
@@ -41,11 +42,12 @@ export default function TabNavigator({ navigation }) {
       />
       <Tab.Screen 
         name="History" 
-        component={EmptyScreen}
+        component={HistoryScreen}
         options={{
           tabBarIcon: ({ color }) => (
             <Feather name="clock" size={24} color={color} />
-          )
+          ),
+          title: 'History'
         }}
       />
       <Tab.Screen 

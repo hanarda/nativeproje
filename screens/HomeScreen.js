@@ -15,6 +15,16 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore, doc, getDoc } from 'firebase/firestore';
 import { Feather } from '@expo/vector-icons';
 import { Camera } from 'expo-camera';
+import Animated, { 
+  FadeInDown, 
+  FadeInRight, 
+  useAnimatedScrollHandler,
+  useAnimatedStyle,
+  useSharedValue
+} from 'react-native-reanimated';
+import { LinearGradient } from 'expo-linear-gradient';
+import { BlurView } from 'expo-blur';
+import TipDetailModal from '../components/TipDetailModal';
 
 export default function HomeScreen({ navigation }) {
   const [userName, setUserName] = useState('');
@@ -22,30 +32,53 @@ export default function HomeScreen({ navigation }) {
   const auth = getAuth();
   const user = auth.currentUser;
   const [hasPermission, setHasPermission] = useState(null);
+  const scrollY = useSharedValue(0);
+  const [lastTestDate, setLastTestDate] = useState('2 days ago');
+  const [healthScore, setHealthScore] = useState('92');
+  const [weeklyTests, setWeeklyTests] = useState('5');
+  const [streak, setStreak] = useState('3');
+  const [nextTest, setNextTest] = useState('2h');
+  const [accuracy, setAccuracy] = useState('95%');
+  const [selectedTip, setSelectedTip] = useState(null);
+  const [tipModalVisible, setTipModalVisible] = useState(false);
 
   const cardsData = [
     {
       id: '1',
       title: 'Your Health Status',
       text: 'Regular health monitoring helps maintain your well-being. Start a new test to check your current status.',
-      icon: 'activity'
+      icon: 'activity',
+      gradient: ['#8B5CF6', '#6D28D9']
     },
     {
       id: '2',
       title: 'Recent Activity',
       text: 'Track your testing history and monitor your progress over time to better understand your health patterns.',
-      icon: 'clock'
+      icon: 'clock',
+      gradient: ['#EC4899', '#BE185D']
     },
     {
       id: '3',
       title: 'Health Insights',
       text: 'Get personalized recommendations and insights based on your test results and health data.',
-      icon: 'bar-chart-2'
+      icon: 'bar-chart-2',
+      gradient: ['#10B981', '#047857']
     },
   ];
 
   const [activeIndex, setActiveIndex] = useState(0);
   const windowWidth = Dimensions.get('window').width;
+
+  const scrollHandler = useAnimatedScrollHandler((event) => {
+    scrollY.value = event.contentOffset.y;
+  });
+
+  const headerAnimatedStyle = useAnimatedStyle(() => {
+    return {
+      opacity: 1 - (scrollY.value * 0.01),
+      transform: [{ translateY: -scrollY.value * 0.2 }],
+    };
+  });
 
   useEffect(() => {
     const fetchUserName = async () => {
@@ -83,21 +116,84 @@ export default function HomeScreen({ navigation }) {
     }
   };
 
+  const tipData = [
+    {
+      id: '1',
+      icon: 'heart',
+      text: 'Regular testing improves health tracking',
+      longDescription: 'Consistent health monitoring helps identify patterns and early warning signs. By testing regularly, you create a reliable baseline for your health metrics and can better detect any concerning changes. We recommend testing at least 3 times per week for optimal tracking.',
+      gradient: ['#F472B6', '#EC4899']
+    },
+    {
+      id: '2',
+      icon: 'clock',
+      text: 'Best to test at the same time daily',
+      longDescription: "Your body's metrics naturally fluctuate throughout the day due to circadian rhythms. Testing at consistent times helps eliminate these variables and provides more comparable results. Morning tests, particularly before eating, often provide the most consistent readings.",
+      gradient: ['#818CF8', '#6366F1']
+    },
+    {
+      id: '3',
+      icon: 'sun',
+      text: 'Natural lighting gives best results',
+      longDescription: 'Natural daylight provides the most accurate color representation for our analysis algorithms. When testing, face a window or use outdoor lighting when possible, avoiding harsh artificial lights that can create glare or color distortion. This ensures the most accurate results from your tests.',
+      gradient: ['#34D399', '#10B981']
+    }
+  ];
+
+  const handleTipPress = (tip) => {
+    setSelectedTip(tip);
+    setTipModalVisible(true);
+  };
+
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView style={styles.scrollView}>
-        <View style={styles.header}>
-          {loading ? (
-            <ActivityIndicator color="#8B5CF6" size="small" />
-          ) : (
-            <Text style={styles.welcomeText}>
-              Welcome back,{'\n'}
-              <Text style={styles.nameText}>
-                {userName || 'User'}
-              </Text>
-            </Text>
-          )}
-        </View>
+      <Animated.ScrollView 
+        style={styles.scrollView}
+        onScroll={scrollHandler}
+        scrollEventThrottle={16}
+      >
+        <LinearGradient
+          colors={['rgba(139, 92, 246, 0.15)', 'rgba(139, 92, 246, 0.05)', 'transparent']}
+          style={styles.gradientHeader}
+        >
+          <Animated.View style={[styles.header, headerAnimatedStyle]}>
+            {loading ? (
+              <ActivityIndicator color="#8B5CF6" size="small" />
+            ) : (
+              <View style={styles.welcomeContainer}>
+                <View style={styles.welcomeRow}>
+                  <Animated.View 
+                    entering={FadeInDown.duration(800).springify()} 
+                    style={styles.iconContainer}
+                  >
+                    <Feather name="smile" size={24} color="#8B5CF6" />
+                  </Animated.View>
+                  <Animated.Text 
+                    entering={FadeInDown.duration(800).springify()} 
+                    style={styles.greetingText}
+                  >
+                    Welcome back
+                  </Animated.Text>
+                </View>
+                <Animated.Text 
+                  entering={FadeInDown.delay(200).duration(800).springify()} 
+                  style={styles.nameText}
+                >
+                  {userName || 'User'}
+                </Animated.Text>
+                <Animated.View 
+                  entering={FadeInDown.delay(400).duration(800).springify()}
+                  style={styles.lastTestContainer}
+                >
+                  <View style={styles.lastTestIconContainer}>
+                    <Feather name="clock" size={14} color="#8B5CF6" />
+                  </View>
+                  <Text style={styles.lastTestText}>Last test: {lastTestDate}</Text>
+                </Animated.View>
+              </View>
+            )}
+          </Animated.View>
+        </LinearGradient>
 
         <View style={styles.contentContainer}>
           <View>
@@ -115,21 +211,36 @@ export default function HomeScreen({ navigation }) {
                 setActiveIndex(newIndex);
               }}
               renderItem={({ item }) => (
-                <View style={[styles.card, { width: windowWidth - 80 }]}>
-                  <Feather name={item.icon} size={24} color="#8B5CF6" style={styles.cardIcon} />
-                  <Text style={styles.cardTitle}>{item.title}</Text>
-                  <Text style={styles.cardText}>{item.text}</Text>
-                </View>
+                <Animated.View 
+                  entering={FadeInRight.delay(parseInt(item.id) * 200).duration(800)}
+                  style={[styles.card, { width: windowWidth - 80 }]}
+                >
+                  <LinearGradient
+                    colors={item.gradient}
+                    style={styles.cardIconContainer}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                  >
+                    <Feather name={item.icon} size={24} color="white" />
+                  </LinearGradient>
+                  <View style={styles.cardContent}>
+                    <Text style={styles.cardTitle}>{item.title}</Text>
+                    <Text style={styles.cardText}>{item.text}</Text>
+                  </View>
+                </Animated.View>
               )}
               keyExtractor={(item) => item.id}
             />
             <View style={styles.paginationDots}>
               {cardsData.map((_, index) => (
-                <View
+                <Animated.View
                   key={index}
                   style={[
                     styles.dot,
-                    { backgroundColor: Math.floor(activeIndex) === index ? '#8B5CF6' : '#E5E7EB' }
+                    activeIndex === index && styles.activeDot,
+                    {
+                      transform: [{ scale: activeIndex === index ? 1 : 0.8 }]
+                    }
                   ]}
                 />
               ))}
@@ -140,25 +251,92 @@ export default function HomeScreen({ navigation }) {
             style={styles.addButton}
             onPress={handleNewTest}
           >
-            <View style={styles.buttonContent}>
-              <Feather name="plus-circle" size={24} color="white" />
-              <Text style={styles.buttonText}>Add New Test</Text>
-            </View>
+            <LinearGradient
+              colors={['#8B5CF6', '#7C3AED']}
+              style={styles.buttonGradient}
+            >
+              <View style={styles.buttonContent}>
+                <Feather name="plus-circle" size={24} color="white" />
+                <Text style={styles.buttonText}>Add New Test</Text>
+              </View>
+            </LinearGradient>
           </TouchableOpacity>
 
           <View style={styles.infoSection}>
             <Text style={styles.infoTitle}>Quick Tips</Text>
-            <View style={styles.tipCard}>
-              <Feather name="heart" size={20} color="#8B5CF6" />
-              <Text style={styles.tipText}>Regular testing improves health tracking</Text>
-            </View>
-            <View style={styles.tipCard}>
-              <Feather name="clock" size={20} color="#8B5CF6" />
-              <Text style={styles.tipText}>Best to test at the same time daily</Text>
-            </View>
+            {tipData.map((tip, index) => (
+              <Animated.View 
+                key={tip.id}
+                entering={FadeInRight.delay(index * 200).duration(800)}
+              >
+                <TouchableOpacity 
+                  style={styles.tipContainer}
+                  onPress={() => handleTipPress(tip)}
+                >
+                  <LinearGradient
+                    colors={tip.gradient}
+                    style={styles.tipIconContainer}
+                  >
+                    <Feather name={tip.icon} size={24} color="white" />
+                  </LinearGradient>
+                  <View style={styles.tipTextContainer}>
+                    <Text style={styles.tipText}>{tip.text}</Text>
+                  </View>
+                  <Feather name="chevron-right" size={20} color="#8B5CF6" style={styles.chevron} />
+                </TouchableOpacity>
+              </Animated.View>
+            ))}
           </View>
+
+          <Animated.View 
+            entering={FadeInRight.delay(400).duration(800)} 
+            style={styles.statsContainer}
+          >
+            <Text style={styles.infoTitle}>Your Stats</Text>
+            <View style={styles.statsRow}>
+              <BlurView intensity={20} style={styles.statCard}>
+                <Feather name="activity" size={20} color="#8B5CF6" />
+                <Text style={styles.statTitle}>Health Score</Text>
+                <Text style={styles.statValue}>{healthScore}</Text>
+              </BlurView>
+              <BlurView intensity={20} style={styles.statCard}>
+                <Feather name="calendar" size={20} color="#EC4899" />
+                <Text style={styles.statTitle}>Last Test</Text>
+                <Text style={styles.statValue}>{lastTestDate}</Text>
+              </BlurView>
+            </View>
+            <View style={styles.statsRow}>
+              <BlurView intensity={20} style={styles.statCard}>
+                <Feather name="check-circle" size={20} color="#10B981" />
+                <Text style={styles.statTitle}>Weekly Tests</Text>
+                <Text style={styles.statValue}>{weeklyTests}</Text>
+              </BlurView>
+              <BlurView intensity={20} style={styles.statCard}>
+                <Feather name="trending-up" size={20} color="#F59E0B" />
+                <Text style={styles.statTitle}>Streak</Text>
+                <Text style={styles.statValue}>{streak}d</Text>
+              </BlurView>
+            </View>
+            <View style={styles.statsRow}>
+              <BlurView intensity={20} style={styles.statCard}>
+                <Feather name="clock" size={20} color="#6366F1" />
+                <Text style={styles.statTitle}>Next Test</Text>
+                <Text style={styles.statValue}>{nextTest}</Text>
+              </BlurView>
+              <BlurView intensity={20} style={styles.statCard}>
+                <Feather name="target" size={20} color="#EF4444" />
+                <Text style={styles.statTitle}>Accuracy</Text>
+                <Text style={styles.statValue}>{accuracy}</Text>
+              </BlurView>
+            </View>
+          </Animated.View>
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
+      <TipDetailModal
+        visible={tipModalVisible}
+        tip={selectedTip}
+        onClose={() => setTipModalVisible(false)}
+      />
     </SafeAreaView>
   );
 }
@@ -172,41 +350,92 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
-    padding: 20,
+    padding: 24,
     paddingTop: 10,
-    minHeight: 80, // Added to prevent layout shift during loading
+    minHeight: 120,
   },
-  welcomeText: {
-    fontSize: 24,
-    color: '#1F2937',
+  welcomeContainer: {
+    marginTop: 0,
+  },
+  welcomeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  iconContainer: {
+    backgroundColor: 'rgba(139, 92, 246, 0.1)',
+    borderRadius: 12,
+    padding: 8,
+    marginRight: 12,
+  },
+  greetingText: {
+    fontSize: 18,
+    color: '#6B7280',
+    fontWeight: '600',
   },
   nameText: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: 'bold',
     color: '#8B5CF6',
+    marginBottom: 12,
+    letterSpacing: 0.5,
+  },
+  lastTestContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(139, 92, 246, 0.1)',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 20,
+    alignSelf: 'flex-start',
+  },
+  lastTestIconContainer: {
+    backgroundColor: 'white',
+    borderRadius: 8,
+    padding: 6,
+    marginRight: 8,
+  },
+  lastTestText: {
+    color: '#6B7280',
+    fontSize: 14,
+    fontWeight: '500',
   },
   contentContainer: {
     padding: 20,
+    marginTop: -30,
   },
   card: {
     backgroundColor: 'white',
-    borderRadius: 16,
-    padding: 20,
-    marginBottom: 20,
+    borderRadius: 20,
+    marginVertical: 10,
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
       height: 2,
     },
     shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 3,
+    shadowRadius: 8,
+    elevation: 5,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: 'rgba(139, 92, 246, 0.1)',
+  },
+  cardContent: {
+    padding: 20,
+  },
+  cardIconContainer: {
+    padding: 16,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 60,
   },
   cardTitle: {
     fontSize: 20,
     fontWeight: 'bold',
     color: '#1F2937',
-    marginBottom: 10,
+    marginBottom: 8,
   },
   cardText: {
     fontSize: 16,
@@ -239,50 +468,125 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
   infoSection: {
-    marginTop: 10,
+    marginTop: 30,
+    marginBottom: 40,
+    paddingHorizontal: 20,
   },
   infoTitle: {
-    fontSize: 20,
+    fontSize: 28,
     fontWeight: 'bold',
     color: '#1F2937',
-    marginBottom: 15,
+    marginBottom: 24,
+    letterSpacing: 0.5,
   },
-  tipCard: {
+  tipContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'white',
-    borderRadius: 12,
-    padding: 15,
-    marginBottom: 10,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 2,
+    paddingVertical: 16,
+    marginBottom: 8,
+  },
+  tipIconContainer: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 16,
+  },
+  tipTextContainer: {
+    flex: 1,
+    marginRight: 12,
   },
   tipText: {
-    fontSize: 16,
-    color: '#4B5563',
-    marginLeft: 10,
-    flex: 1,
+    fontSize: 17,
+    color: '#374151',
+    fontWeight: '500',
+    letterSpacing: 0.3,
+    lineHeight: 24,
+  },
+  chevron: {
+    opacity: 0.6,
   },
   paginationDots: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 10,
-    marginBottom: 10,
+    marginTop: 16,
+    marginBottom: 20,
   },
   dot: {
     width: 8,
     height: 8,
     borderRadius: 4,
     marginHorizontal: 4,
+    backgroundColor: '#E5E7EB',
+    transform: [{ scale: 0.8 }],
   },
-  cardIcon: {
-    marginBottom: 10,
+  activeDot: {
+    backgroundColor: '#8B5CF6',
+    transform: [{ scale: 1 }],
+  },
+  gradientHeader: {
+    paddingTop: 10,
+    paddingBottom: 20,
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30,
+  },
+  statsContainer: {
+    marginTop: 20,
+    paddingHorizontal: 20,
+  },
+  statsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  statCard: {
+    backgroundColor: 'rgba(255, 255, 255, 0.8)',
+    borderRadius: 16,
+    padding: 15,
+    width: '48%',
+    alignItems: 'center',
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: 'rgba(139, 92, 246, 0.1)',
+  },
+  statTitle: {
+    fontSize: 14,
+    color: '#6B7280',
+    marginTop: 5,
+  },
+  statValue: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#8B5CF6',
+    marginTop: 5,
+  },
+  card: {
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    borderWidth: 1,
+    borderColor: 'rgba(139, 92, 246, 0.1)',
+  },
+  buttonGradient: {
+    borderRadius: 12,
+    padding: 16,
+  },
+  addButton: {
+    marginHorizontal: 20,
+    marginBottom: 20,
+    borderRadius: 12,
+    shadowColor: '#8B5CF6',
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 4.65,
+    elevation: 8,
+  },
+  tipCard: {
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    borderWidth: 1,
+    borderColor: 'rgba(139, 92, 246, 0.1)',
   },
 });
