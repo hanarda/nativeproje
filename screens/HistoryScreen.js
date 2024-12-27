@@ -23,6 +23,7 @@ const windowWidth = Dimensions.get('window').width;
 export default function HistoryScreen({ navigation }) {
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadingStates, setLoadingStates] = useState({});
   const [stats, setStats] = useState({
     totalTests: 0,
     thisWeek: 0,
@@ -84,64 +85,74 @@ export default function HistoryScreen({ navigation }) {
     return data.length > 0 ? Math.min(data.length, 7) : 0;
   };
 
-  const renderImageCard = ({ item, index }) => (
-    <Animated.View
-      entering={FadeInRight.delay(index * 100).duration(600)}
-    >
-      <TouchableOpacity 
-        style={styles.card}
-        onPress={() => navigation.navigate('ImageDetail', { imageData: item })}
+  const renderImageCard = ({ item, index }) => {
+    return (
+      <Animated.View
+        entering={FadeInRight.delay(index * 100).duration(600)}
       >
-        <BlurView intensity={40} tint="light" style={styles.cardContent}>
-          <View style={styles.cardHeader}>
-            <View style={styles.dateTimeContainer}>
-              <Text style={styles.dateText}>
-                {format(item.createdAt, 'MMMM d, yyyy')}
-              </Text>
-              <Text style={styles.timeText}>
-                {format(item.createdAt, 'h:mm a')}
-              </Text>
+        <TouchableOpacity 
+          style={styles.card}
+          onPress={() => navigation.navigate('ImageDetail', { imageData: item })}
+        >
+          <BlurView intensity={40} tint="light" style={styles.cardContent}>
+            <View style={styles.cardHeader}>
+              <View style={styles.dateTimeContainer}>
+                <Text style={styles.dateText}>
+                  {format(item.createdAt, 'MMMM d, yyyy')}
+                </Text>
+                <Text style={styles.timeText}>
+                  {format(item.createdAt, 'h:mm a')}
+                </Text>
+              </View>
+              <View style={styles.resultContainer}>
+                <Text style={styles.resultText}>Test Result: </Text>
+                <Text style={styles.resultValue}>95%</Text>
+              </View>
             </View>
-            <View style={styles.resultContainer}>
-              <Text style={styles.resultText}>Test Result: </Text>
-              <Text style={styles.resultValue}>95%</Text>
-            </View>
-          </View>
-          <View style={styles.imageContainer}>
-            <View style={styles.imageWrapper}>
-              <Image 
-                source={{ uri: item.leftImage.imageUrl }} 
-                style={styles.image}
-                resizeMode="cover"
-              />
-              <LinearGradient
-                colors={['transparent', 'rgba(0,0,0,0.3)']}
-                style={styles.imageLabelGradient}
-              >
+            <View style={styles.imageContainer}>
+              <View style={styles.imageSideContainer}>
+                <View style={styles.imageWrapper}>
+                  <Image 
+                    source={{ uri: item.leftImage.imageUrl }} 
+                    style={styles.image}
+                    resizeMode="cover"
+                    onLoadStart={() => setLoadingStates(prev => ({ ...prev, [`${item.id}-left`]: true }))}
+                    onLoadEnd={() => setLoadingStates(prev => ({ ...prev, [`${item.id}-left`]: false }))}
+                  />
+                  {loadingStates[`${item.id}-left`] && (
+                    <View style={styles.loadingOverlay}>
+                      <ActivityIndicator size="large" color="#8B5CF6" />
+                    </View>
+                  )}
+                </View>
                 <Text style={styles.sideLabelText}>Left</Text>
-              </LinearGradient>
-            </View>
-            <View style={styles.imageWrapper}>
-              <Image 
-                source={{ uri: item.rightImage.imageUrl }} 
-                style={styles.image}
-                resizeMode="cover"
-              />
-              <LinearGradient
-                colors={['transparent', 'rgba(0,0,0,0.3)']}
-                style={styles.imageLabelGradient}
-              >
+              </View>
+              <View style={styles.imageSideContainer}>
+                <View style={styles.imageWrapper}>
+                  <Image 
+                    source={{ uri: item.rightImage.imageUrl }} 
+                    style={styles.image}
+                    resizeMode="cover"
+                    onLoadStart={() => setLoadingStates(prev => ({ ...prev, [`${item.id}-right`]: true }))}
+                    onLoadEnd={() => setLoadingStates(prev => ({ ...prev, [`${item.id}-right`]: false }))}
+                  />
+                  {loadingStates[`${item.id}-right`] && (
+                    <View style={styles.loadingOverlay}>
+                      <ActivityIndicator size="large" color="#8B5CF6" />
+                    </View>
+                  )}
+                </View>
                 <Text style={styles.sideLabelText}>Right</Text>
-              </LinearGradient>
+              </View>
             </View>
-          </View>
-          <View style={styles.cardFooter}>
-            <Feather name="chevron-right" size={20} color="#8B5CF6" />
-          </View>
-        </BlurView>
-      </TouchableOpacity>
-    </Animated.View>
-  );
+            <View style={styles.cardFooter}>
+              <Feather name="chevron-right" size={20} color="#8B5CF6" />
+            </View>
+          </BlurView>
+        </TouchableOpacity>
+      </Animated.View>
+    );
+  };
 
   if (loading) {
     return (
@@ -327,30 +338,26 @@ const styles = StyleSheet.create({
     gap: 16,
     marginTop: 8,
   },
-  imageWrapper: {
+  imageSideContainer: {
     flex: 1,
+    alignItems: 'center',
+    gap: 8,
+  },
+  imageWrapper: {
     aspectRatio: 1,
-    borderRadius: 16,
+    width: '100%',
+    borderRadius: windowWidth * 0.4,
     overflow: 'hidden',
   },
   image: {
     width: '100%',
     height: '100%',
     backgroundColor: '#f0f0f0',
-  },
-  imageLabelGradient: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 48,
-    justifyContent: 'flex-end',
-    paddingBottom: 8,
-    paddingHorizontal: 12,
+    borderRadius: windowWidth * 0.4,
   },
   sideLabelText: {
-    color: 'white',
-    fontSize: 14,
+    color: '#666',
+    fontSize: 16,
     fontWeight: '600',
   },
   loadingContainer: {
@@ -375,5 +382,15 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#6B7280',
     marginTop: 8,
+  },
+  loadingOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(255, 255, 255, 0.7)',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

@@ -14,8 +14,7 @@ const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
 // Define rectangle dimensions
-const RECT_WIDTH = windowWidth * 0.8; // 80% of screen width
-const RECT_HEIGHT = windowHeight * 0.4; // 40% of screen height
+const CIRCLE_DIAMETER = Math.min(windowWidth * 0.8, windowHeight * 0.4); // Use smaller of 80% width or 40% height
 
 export default function CameraScreen({ navigation }) {
   const [facing, setFacing] = useState('back');
@@ -67,30 +66,28 @@ export default function CameraScreen({ navigation }) {
       try {
         const photo = await cameraRef.current.takePictureAsync();
         
-        // Calculate the center position of the rectangle
+        // Calculate the center position of the circle
         const screenRatio = photo.width / windowWidth;
         
-        // Calculate crop dimensions
-        const originX = ((windowWidth - RECT_WIDTH) / 2) * screenRatio;
-        const originY = ((windowHeight - RECT_HEIGHT) / 2) * screenRatio;
-        const width = RECT_WIDTH * screenRatio;
-        const height = RECT_HEIGHT * screenRatio;
+        // Calculate crop dimensions for a square (will become circle in UI)
+        const size = CIRCLE_DIAMETER * screenRatio;
+        const originX = ((windowWidth - CIRCLE_DIAMETER) / 2) * screenRatio;
+        const originY = ((windowHeight - CIRCLE_DIAMETER) / 2) * screenRatio;
 
-        // Crop the image
+        // Crop the image to a square
         const manipResult = await ImageManipulator.manipulateAsync(
           photo.uri,
           [{
             crop: {
               originX,
               originY,
-              width,
-              height
+              width: size,
+              height: size
             }
           }],
           { compress: 1, format: ImageManipulator.SaveFormat.JPEG }
         );
 
-        // Store the manipulated image temporarily
         setCapturedImage(manipResult);
 
       } catch (error) {
@@ -195,21 +192,15 @@ export default function CameraScreen({ navigation }) {
             <Text style={styles.sideIndicator}>
               {currentSide === 'left' ? 'Left Side' : 'Right Side'}
             </Text>
-            <View style={styles.overlaySection} />
-            <View style={styles.rectangleSection}>
-              <View style={styles.overlaySection} />
+            <View style={styles.overlayContent}>
               <View style={[
-                styles.rectangle,
-                { borderColor: isObjectFitted ? '#8B5CF6' : 'white' }
-              ]}>
-                <View style={styles.cornerTL} />
-                <View style={styles.cornerTR} />
-                <View style={styles.cornerBL} />
-                <View style={styles.cornerBR} />
-              </View>
-              <View style={styles.overlaySection} />
+                styles.transparentCircle,
+                {
+                  top: (windowHeight - CIRCLE_DIAMETER) / 2,
+                  left: (windowWidth - CIRCLE_DIAMETER) / 2,
+                }
+              ]} />
             </View>
-            <View style={styles.overlaySection} />
           </Animated.View>
 
           <View style={styles.buttonContainer}>
@@ -300,22 +291,18 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
+  },
+  overlayContent: {
+    flex: 1,
     backgroundColor: 'transparent',
   },
-  overlaySection: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)', // Semi-transparent black
-  },
-  rectangleSection: {
-    flexDirection: 'row',
-    height: RECT_HEIGHT,
-  },
-  rectangle: {
-    width: RECT_WIDTH,
+  transparentCircle: {
+    position: 'absolute',
+    width: CIRCLE_DIAMETER,
+    height: CIRCLE_DIAMETER,
     borderWidth: 3,
     borderColor: 'white',
-    backgroundColor: 'transparent',
-    position: 'relative',
+    borderRadius: CIRCLE_DIAMETER / 2,
   },
   buttonContainer: {
     position: 'absolute',
@@ -373,9 +360,9 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   preview: {
-    width: RECT_WIDTH,
-    height: RECT_HEIGHT,
-    borderRadius: 12, // Rounded corners
+    width: CIRCLE_DIAMETER,
+    height: CIRCLE_DIAMETER,
+    borderRadius: CIRCLE_DIAMETER / 2, // Make preview circular
     borderWidth: 2,
     borderColor: '#8B5CF6',
   },
@@ -446,43 +433,15 @@ const styles = StyleSheet.create({
     zIndex: 1
   },
   cornerTL: {
-    position: 'absolute',
-    top: -2,
-    left: -2,
-    width: 20,
-    height: 20,
-    borderTopWidth: 4,
-    borderLeftWidth: 4,
-    borderColor: '#8B5CF6',
+    display: 'none',
   },
   cornerTR: {
-    position: 'absolute',
-    top: -2,
-    right: -2,
-    width: 20,
-    height: 20,
-    borderTopWidth: 4,
-    borderRightWidth: 4,
-    borderColor: '#8B5CF6',
+    display: 'none',
   },
   cornerBL: {
-    position: 'absolute',
-    bottom: -2,
-    left: -2,
-    width: 20,
-    height: 20,
-    borderBottomWidth: 4,
-    borderLeftWidth: 4,
-    borderColor: '#8B5CF6',
+    display: 'none',
   },
   cornerBR: {
-    position: 'absolute',
-    bottom: -2,
-    right: -2,
-    width: 20,
-    height: 20,
-    borderBottomWidth: 4,
-    borderRightWidth: 4,
-    borderColor: '#8B5CF6',
+    display: 'none',
   },
 });
