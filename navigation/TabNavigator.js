@@ -5,6 +5,7 @@ import HomeScreen from '../screens/HomeScreen';
 import HistoryScreen from '../screens/HistoryScreen';
 import { Feather } from '@expo/vector-icons';
 import { getAuth, signOut } from 'firebase/auth';
+import FAQScreen from '../screens/FAQScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -61,7 +62,7 @@ export default function TabNavigator({ navigation }) {
       />
       <Tab.Screen 
         name="FAQ" 
-        component={EmptyScreen}
+        component={FAQScreen}
         options={{
           tabBarIcon: ({ color }) => (
             <Feather name="help-circle" size={24} color={color} />

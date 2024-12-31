@@ -153,14 +153,21 @@ export default function CameraScreen({ navigation }) {
         createdAt: new Date().toISOString()
       });
 
-      // Reset everything and navigate back
+      // Reset everything
       setCapturedImage(null);
       setBothSideImages({ left: null, right: null });
       setCurrentSide('left');
       setIsLoading(false);
+
+      // First reset to MainApp
       navigation.reset({
         index: 0,
         routes: [{ name: 'MainApp' }],
+      });
+
+      // Then explicitly navigate to History tab
+      navigation.navigate('MainApp', {
+        screen: 'History'
       });
 
     } catch (error) {
