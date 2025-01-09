@@ -6,6 +6,7 @@ import HistoryScreen from '../screens/HistoryScreen';
 import { Feather } from '@expo/vector-icons';
 import { getAuth, signOut } from 'firebase/auth';
 import FAQScreen from '../screens/FAQScreen';
+import ProfileScreen from '../screens/ProfileScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -24,7 +25,7 @@ export default function TabNavigator({ navigation }) {
     <Tab.Navigator
       screenOptions={{
         tabBarStyle: styles.tabBar,
-        tabBarActiveTintColor: '#8B5CF6',
+        tabBarActiveTintColor: '#8c52ff',
         tabBarInactiveTintColor: '#94A3B8',
         headerStyle: styles.header,
         headerTintColor: '#fff',
@@ -38,7 +39,7 @@ export default function TabNavigator({ navigation }) {
           tabBarIcon: ({ color }) => (
             <Feather name="home" size={24} color={color} />
           ),
-          title: 'MorCare'
+          title: 'MorCares'
         }}
       />
       <Tab.Screen 
@@ -58,6 +59,16 @@ export default function TabNavigator({ navigation }) {
           tabBarIcon: ({ color }) => (
             <Feather name="shopping-bag" size={24} color={color} />
           )
+        }}
+      />
+      <Tab.Screen 
+        name="Profile" 
+        component={ProfileScreen}
+        options={{
+          tabBarIcon: ({ color }) => (
+            <Feather name="user" size={24} color={color} />
+          ),
+          title: 'Profile'
         }}
       />
       <Tab.Screen 
@@ -104,7 +115,7 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   header: {
-    backgroundColor: '#8B5CF6',
+    backgroundColor: '#8c52ff',
     elevation: 0,
     shadowOpacity: 0,
   },

@@ -8,13 +8,14 @@ import * as ImageManipulator from 'expo-image-manipulator';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { collection, addDoc, getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
+import { StatusBar } from 'expo-status-bar';
 
 // Get screen dimensions
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
 // Define rectangle dimensions
-const CIRCLE_DIAMETER = Math.min(windowWidth * 0.8, windowHeight * 0.4); // Use smaller of 80% width or 40% height
+const CIRCLE_DIAMETER = Math.min(windowWidth * 0.6, windowHeight * 0.3); // Changed from 0.8/0.4 to 0.6/0.3
 
 export default function CameraScreen({ navigation }) {
   const [facing, setFacing] = useState('back');
@@ -27,6 +28,7 @@ export default function CameraScreen({ navigation }) {
   const [bothSideImages, setBothSideImages] = useState({ left: null, right: null });
   const [isLoading, setIsLoading] = useState(false);
   const [overlayOpacity] = useState(new Animated.Value(0));
+  const [flash, setFlash] = useState('on'); // Options are 'on', 'off', 'auto'
 
   React.useEffect(() => {
     navigation.setOptions({
@@ -64,7 +66,9 @@ export default function CameraScreen({ navigation }) {
   const takePicture = async () => {
     if (cameraRef.current) {
       try {
-        const photo = await cameraRef.current.takePictureAsync();
+        const photo = await cameraRef.current.takePictureAsync({
+          flash: 'on',
+        });
         
         // Calculate the center position of the circle
         const screenRatio = photo.width / windowWidth;
@@ -72,7 +76,7 @@ export default function CameraScreen({ navigation }) {
         // Calculate crop dimensions for a square (will become circle in UI)
         const size = CIRCLE_DIAMETER * screenRatio;
         const originX = ((windowWidth - CIRCLE_DIAMETER) / 2) * screenRatio;
-        const originY = ((windowHeight - CIRCLE_DIAMETER) / 2) * screenRatio;
+        const originY = ((windowHeight - CIRCLE_DIAMETER) / 1.5) * screenRatio;
 
         // Crop the image to a square
         const manipResult = await ImageManipulator.manipulateAsync(
@@ -189,21 +193,26 @@ export default function CameraScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
+      <StatusBar hidden />
       {!capturedImage ? (
         <CameraView 
           style={styles.camera} 
           facing={facing}
           ref={cameraRef}
+          flash={flash}
         >
           <Animated.View style={[styles.overlay, { opacity: overlayOpacity }]}>
             <Text style={styles.sideIndicator}>
               {currentSide === 'left' ? 'Left Side' : 'Right Side'}
             </Text>
+            <Text style={styles.instructionText}>
+              Please adjust the surface to fit inside the circle below and take a photo
+            </Text>
             <View style={styles.overlayContent}>
               <View style={[
                 styles.transparentCircle,
                 {
-                  top: (windowHeight - CIRCLE_DIAMETER) / 2,
+                  top: (windowHeight - CIRCLE_DIAMETER) / 1.5,
                   left: (windowWidth - CIRCLE_DIAMETER) / 2,
                 }
               ]} />
@@ -232,7 +241,7 @@ export default function CameraScreen({ navigation }) {
         <View style={styles.previewContainer}>
           {isLoading ? (
             <View style={styles.loadingContainer}>
-              <ActivityIndicator size="large" color="#8B5CF6" />
+              <ActivityIndicator size="large" color="#8c52ff" />
               <Text style={styles.loadingText}>Saving images...</Text>
             </View>
           ) : (
@@ -286,6 +295,7 @@ export default function CameraScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: 'black',
   },
   camera: {
     flex: 1,
@@ -371,7 +381,7 @@ const styles = StyleSheet.create({
     height: CIRCLE_DIAMETER,
     borderRadius: CIRCLE_DIAMETER / 2, // Make preview circular
     borderWidth: 2,
-    borderColor: '#8B5CF6',
+    borderColor: '#8c52ff',
   },
   imageOverlay: {
     position: 'absolute',
@@ -404,7 +414,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   primaryButton: {
-    backgroundColor: '#8B5CF6',
+    backgroundColor: '#8c52ff',
   },
   secondaryButton: {
     backgroundColor: '#4B5563',
@@ -450,5 +460,19 @@ const styles = StyleSheet.create({
   },
   cornerBR: {
     display: 'none',
+  },
+  instructionText: {
+    position: 'absolute',
+    top: ((windowHeight - CIRCLE_DIAMETER) / 1.5) / 2, // Position halfway between top and circle
+    width: '100%',
+    textAlign: 'center',
+    color: 'white',
+    fontSize: 20, // Increased from 16 to 20
+    fontWeight: '500', // Added for better visibility
+    paddingHorizontal: 20,
+    textShadowColor: 'rgba(0, 0, 0, 0.75)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 5,
+    zIndex: 1
   },
 });

@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
   circle1: {
     width: 600,
     height: 600,
-    backgroundColor: '#8B5CF6',
+    backgroundColor: '#8c52ff',
   },
   circle2: {
     width: 500,

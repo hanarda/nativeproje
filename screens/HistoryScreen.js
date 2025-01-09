@@ -121,7 +121,7 @@ export default function HistoryScreen({ navigation }) {
                   />
                   {loadingStates[`${item.id}-left`] && (
                     <View style={styles.loadingOverlay}>
-                      <ActivityIndicator size="large" color="#8B5CF6" />
+                      <ActivityIndicator size="large" color="#8c52ff" />
                     </View>
                   )}
                 </View>
@@ -138,7 +138,7 @@ export default function HistoryScreen({ navigation }) {
                   />
                   {loadingStates[`${item.id}-right`] && (
                     <View style={styles.loadingOverlay}>
-                      <ActivityIndicator size="large" color="#8B5CF6" />
+                      <ActivityIndicator size="large" color="#8c52ff" />
                     </View>
                   )}
                 </View>
@@ -146,7 +146,7 @@ export default function HistoryScreen({ navigation }) {
               </View>
             </View>
             <View style={styles.cardFooter}>
-              <Feather name="chevron-right" size={20} color="#8B5CF6" />
+              <Feather name="chevron-right" size={20} color="#8c52ff" />
             </View>
           </BlurView>
         </TouchableOpacity>
@@ -157,7 +157,7 @@ export default function HistoryScreen({ navigation }) {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#8B5CF6" />
+        <ActivityIndicator size="large" color="#8c52ff" />
       </View>
     );
   }
@@ -173,7 +173,7 @@ export default function HistoryScreen({ navigation }) {
             <View style={styles.statCard}>
               <BlurView intensity={40} tint="light" style={styles.statCardContent}>
                 <View style={[styles.statIconContainer, { backgroundColor: 'rgba(139, 92, 246, 0.15)' }]}>
-                  <Feather name="camera" size={24} color="#8B5CF6" />
+                  <Feather name="camera" size={24} color="#8c52ff" />
                 </View>
                 <View style={styles.statTextContainer}>
                   <Text style={styles.statValue}>{stats.totalTests}</Text>
@@ -206,7 +206,7 @@ export default function HistoryScreen({ navigation }) {
         contentContainerStyle={styles.listContainer}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
-            <Feather name="camera-off" size={48} color="#8B5CF6" />
+            <Feather name="camera-off" size={48} color="#8c52ff" />
             <Text style={styles.emptyText}>No images found</Text>
             <Text style={styles.emptySubText}>Start by taking your first test</Text>
           </View>
@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
   },
   resultValue: {
     fontSize: 16,
-    color: '#8B5CF6',
+    color: '#8c52ff',
     fontWeight: '700',
   },
   cardFooter: {

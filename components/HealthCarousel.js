@@ -87,7 +87,7 @@ export default function HealthCarousel() {
             <TouchableWithoutFeedback key={index}>
               <View style={[styles.card, index === currentIndex && styles.activeCard]}>
                 <View style={styles.iconContainer}>
-                  <Feather name={card.icon} size={24} color="#8B5CF6" />
+                  <Feather name={card.icon} size={24} color="#8c52ff" />
                 </View>
                 <Text style={styles.cardTitle}>{card.title}</Text>
                 <Text style={styles.cardText}>{card.text}</Text>
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 4,
   },
   paginationDotActive: {
-    backgroundColor: '#8B5CF6',
+    backgroundColor: '#8c52ff',
     width: 12,
     height: 12,
     borderRadius: 6,

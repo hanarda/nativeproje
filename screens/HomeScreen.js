@@ -10,9 +10,10 @@ import {
   ActivityIndicator,
   FlatList,
   Dimensions,
+  Alert,
 } from 'react-native';
 import { getAuth } from 'firebase/auth';
-import { getFirestore, doc, getDoc } from 'firebase/firestore';
+import { getFirestore, doc, getDoc, collection, query, where, getDocs } from 'firebase/firestore';
 import { Feather } from '@expo/vector-icons';
 import { Camera } from 'expo-camera';
 import Animated, { 
@@ -25,6 +26,7 @@ import Animated, {
 import { LinearGradient } from 'expo-linear-gradient';
 import { BlurView } from 'expo-blur';
 import TipDetailModal from '../components/TipDetailModal';
+import { formatDistanceToNow } from 'date-fns';
 
 export default function HomeScreen({ navigation }) {
   const [userName, setUserName] = useState('');
@@ -48,7 +50,7 @@ export default function HomeScreen({ navigation }) {
       title: 'Your Health Status',
       text: 'Regular health monitoring helps maintain your well-being. Start a new test to check your current status.',
       icon: 'activity',
-      gradient: ['#8B5CF6', '#6D28D9']
+      gradient: ['#8c52ff', '#6D28D9']
     },
     {
       id: '2',
@@ -88,7 +90,9 @@ export default function HomeScreen({ navigation }) {
           const userDoc = await getDoc(doc(db, 'Users', user.uid));
           
           if (userDoc.exists()) {
-            setUserName(userDoc.data().fullName);
+            const { firstName, lastName } = userDoc.data();
+            const fullName = `${firstName || ''} ${lastName || ''}`.trim();
+            setUserName(fullName);
           }
         }
       } catch (error) {
@@ -101,6 +105,43 @@ export default function HomeScreen({ navigation }) {
     fetchUserName();
   }, [user]);
 
+  useEffect(() => {
+    const fetchLastTestDate = async () => {
+      try {
+        const auth = getAuth();
+        const db = getFirestore();
+        
+        const imagesRef = collection(db, 'Images');
+        const q = query(
+          imagesRef,
+          where('userId', '==', auth.currentUser.uid)
+        );
+
+        const querySnapshot = await getDocs(q);
+        const imageData = querySnapshot.docs.map(doc => ({
+          createdAt: new Date(doc.data().createdAt)
+        }));
+
+        if (imageData.length > 0) {
+          // Sort by date descending to get the most recent test
+          imageData.sort((a, b) => b.createdAt - a.createdAt);
+          const mostRecentTest = imageData[0].createdAt;
+          
+          // Format the date using date-fns
+          const timeAgo = formatDistanceToNow(mostRecentTest, { addSuffix: true });
+          setLastTestDate(timeAgo);
+        } else {
+          setLastTestDate('Take your first test today!');
+        }
+      } catch (error) {
+        console.error('Error fetching last test date:', error);
+        setLastTestDate('Error loading');
+      }
+    };
+
+    fetchLastTestDate();
+  }, []);
+
   const requestCameraPermission = async () => {
     const { status } = await Camera.requestCameraPermissionsAsync();
     setHasPermission(status === 'granted');
@@ -108,12 +149,33 @@ export default function HomeScreen({ navigation }) {
   };
 
   const handleNewTest = async () => {
-    const permitted = await requestCameraPermission();
-    if (permitted) {
-      navigation.navigate('Camera');
-    } else {
-      alert('Camera permission is required to take a test');
-    }
+    Alert.alert(
+      "New Test",
+      "Would you like to see instructions on how to take a test?",
+      [
+        {
+          text: "Yes",
+          onPress: () => navigation.navigate('TestInstructions', {
+            nextScreen: 'Camera'
+          }),
+          style: "default"
+        },
+        {
+          text: "No",
+          onPress: async () => {
+            const permitted = await requestCameraPermission();
+            if (permitted) {
+              navigation.navigate('Camera', {
+                presentation: 'fullScreenModal'
+              });
+            } else {
+              Alert.alert('Permission Required', 'Camera permission is required to take a test');
+            }
+          }
+        }
+      ],
+      { cancelable: false }
+    );
   };
 
   const tipData = [
@@ -158,16 +220,20 @@ export default function HomeScreen({ navigation }) {
         >
           <Animated.View style={[styles.header, headerAnimatedStyle]}>
             {loading ? (
-              <ActivityIndicator color="#8B5CF6" size="small" />
+              <ActivityIndicator color="#8c52ff" size="small" />
             ) : (
               <View style={styles.welcomeContainer}>
                 <View style={styles.welcomeRow}>
-                  <Animated.View 
-                    entering={FadeInDown.duration(800).springify()} 
+                  <TouchableOpacity 
+                    onPress={() => navigation.navigate('Profile')}
                     style={styles.iconContainer}
                   >
-                    <Feather name="smile" size={24} color="#8B5CF6" />
-                  </Animated.View>
+                    <Animated.View 
+                      entering={FadeInDown.duration(800).springify()} 
+                    >
+                      <Feather name="smile" size={24} color="#8c52ff" />
+                    </Animated.View>
+                  </TouchableOpacity>
                   <Animated.Text 
                     entering={FadeInDown.duration(800).springify()} 
                     style={styles.greetingText}
@@ -186,7 +252,7 @@ export default function HomeScreen({ navigation }) {
                   style={styles.lastTestContainer}
                 >
                   <View style={styles.lastTestIconContainer}>
-                    <Feather name="clock" size={14} color="#8B5CF6" />
+                    <Feather name="clock" size={14} color="#8c52ff" />
                   </View>
                   <Text style={styles.lastTestText}>Last test: {lastTestDate}</Text>
                 </Animated.View>
@@ -252,7 +318,7 @@ export default function HomeScreen({ navigation }) {
             onPress={handleNewTest}
           >
             <LinearGradient
-              colors={['#8B5CF6', '#7C3AED']}
+              colors={['#8c52ff', '#7C3AED']}
               style={styles.buttonGradient}
             >
               <View style={styles.buttonContent}>
@@ -260,6 +326,16 @@ export default function HomeScreen({ navigation }) {
                 <Text style={styles.buttonText}>Add New Test</Text>
               </View>
             </LinearGradient>
+          </TouchableOpacity>
+
+          <TouchableOpacity 
+            style={styles.helpButton}
+            onPress={() => navigation.navigate('TestInstructions')}
+          >
+            <View style={styles.helpButtonContent}>
+              <Feather name="help-circle" size={20} color="#8c52ff" />
+              <Text style={styles.helpButtonText}>How to take a test?</Text>
+            </View>
           </TouchableOpacity>
 
           <View style={styles.infoSection}>
@@ -282,7 +358,7 @@ export default function HomeScreen({ navigation }) {
                   <View style={styles.tipTextContainer}>
                     <Text style={styles.tipText}>{tip.text}</Text>
                   </View>
-                  <Feather name="chevron-right" size={20} color="#8B5CF6" style={styles.chevron} />
+                  <Feather name="chevron-right" size={20} color="#8c52ff" style={styles.chevron} />
                 </TouchableOpacity>
               </Animated.View>
             ))}
@@ -295,7 +371,7 @@ export default function HomeScreen({ navigation }) {
             <Text style={styles.infoTitle}>Your Stats</Text>
             <View style={styles.statsRow}>
               <BlurView intensity={20} style={styles.statCard}>
-                <Feather name="activity" size={20} color="#8B5CF6" />
+                <Feather name="activity" size={20} color="#8c52ff" />
                 <Text style={styles.statTitle}>Health Score</Text>
                 <Text style={styles.statValue}>{healthScore}</Text>
               </BlurView>
@@ -376,7 +452,7 @@ const styles = StyleSheet.create({
   nameText: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#8B5CF6',
+    color: '#8c52ff',
     marginBottom: 12,
     letterSpacing: 0.5,
   },
@@ -443,10 +519,10 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   addButton: {
-    backgroundColor: '#8B5CF6',
+    backgroundColor: '#8c52ff',
     borderRadius: 12,
     padding: 16,
-    shadowColor: '#8B5CF6',
+    shadowColor: '#8c52ff',
     shadowOffset: {
       width: 0,
       height: 4,
@@ -523,7 +599,7 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.8 }],
   },
   activeDot: {
-    backgroundColor: '#8B5CF6',
+    backgroundColor: '#8c52ff',
     transform: [{ scale: 1 }],
   },
   gradientHeader: {
@@ -559,7 +635,7 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#8B5CF6',
+    color: '#8c52ff',
     marginTop: 5,
   },
   card: {
@@ -575,7 +651,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     marginBottom: 20,
     borderRadius: 12,
-    shadowColor: '#8B5CF6',
+    shadowColor: '#8c52ff',
     shadowOffset: {
       width: 0,
       height: 4,
@@ -588,5 +664,24 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.9)',
     borderWidth: 1,
     borderColor: 'rgba(139, 92, 246, 0.1)',
+  },
+  helpButton: {
+    marginHorizontal: 20,
+    marginBottom: 30,
+    backgroundColor: 'rgba(140, 82, 255, 0.1)',
+    borderRadius: 12,
+    padding: 12,
+    alignItems: 'center',
+  },
+  helpButtonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  helpButtonText: {
+    color: '#8c52ff',
+    fontSize: 16,
+    fontWeight: '500',
+    marginLeft: 8,
   },
 });

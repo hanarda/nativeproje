@@ -9,6 +9,8 @@ import './config/firebase';
 import HomeScreen from './screens/HomeScreen';
 import CameraScreen from './screens/CameraScreen';
 import ImageDetailScreen from './screens/ImageDetailScreen';
+import ProfileScreen from './screens/ProfileScreen';
+import TestInstructionsScreen from './screens/TestInstructionsScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -30,37 +32,43 @@ export default function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <NavigationContainer>
-        <Stack.Navigator initialRouteName={isAuthenticated ? "MainApp" : "Login"}>
-          <Stack.Screen 
-            name="Login" 
-            component={LoginScreen}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen 
-            name="Signup" 
-            component={SignupScreen}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen 
-            name="MainApp" 
-            component={TabNavigator}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen name="Home" component={HomeScreen} />
-          <Stack.Screen name="Camera" component={CameraScreen} options={{ headerShown: false }} />
+        <Stack.Navigator 
+          initialRouteName={isAuthenticated ? "MainApp" : "Login"}
+          screenOptions={{
+            headerShown: false
+          }}
+        >
+          <Stack.Screen name="Login" component={LoginScreen} />
+          <Stack.Screen name="Signup" component={SignupScreen} />
+          <Stack.Screen name="MainApp" component={TabNavigator} />
+          <Stack.Screen name="Camera" component={CameraScreen} />
           <Stack.Screen 
             name="ImageDetail" 
             component={ImageDetailScreen}
             options={{
+              headerShown: false,
               title: 'Image Details',
               headerStyle: {
-                backgroundColor: '#8B5CF6',
+                backgroundColor: '#8c52ff',
               },
               headerTintColor: '#fff',
               headerTitleStyle: {
                 fontWeight: 'bold',
               },
             }}
+          />
+          <Stack.Screen 
+            name="Profile" 
+            component={ProfileScreen}
+            options={{
+              presentation: 'modal',
+              animation: 'slide_from_bottom',
+            }}
+          />
+          <Stack.Screen 
+            name="TestInstructions" 
+            component={TestInstructionsScreen}
+            
           />
         </Stack.Navigator>
       </NavigationContainer>

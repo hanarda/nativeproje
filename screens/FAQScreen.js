@@ -26,7 +26,7 @@ const faqData = [
   {
     question: "How often should I check my tests?",
     answer: "It's recommended to perform a self-examination of your tests every 1-2 months. Regular monitoring helps detect any changes early. Use our app to track changes consistently.",
-    gradient: ['#8B5CF6', '#6D28D9'],
+    gradient: ['#8c52ff', '#6D28D9'],
     icon: 'calendar'
   },
   {
@@ -82,7 +82,7 @@ const FAQItem = ({ item, isOpen, onPress, index }) => {
           <Feather 
             name={isOpen ? "chevron-up" : "chevron-down"} 
             size={24} 
-            color="#8B5CF6" 
+            color="#8c52ff" 
           />
         </View>
         
@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#8B5CF6',
+    color: '#8c52ff',
     marginBottom: 12,
     letterSpacing: 0.5,
   },

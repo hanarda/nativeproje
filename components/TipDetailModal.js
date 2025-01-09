@@ -35,7 +35,7 @@ export default function TipDetailModal({ visible, tip, onClose }) {
       case 'sun':
         return '#10B981';
       default:
-        return '#8B5CF6';
+        return '#8c52ff';
     }
   };
 

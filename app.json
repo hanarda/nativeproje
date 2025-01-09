@@ -13,7 +13,8 @@
         {
           "cameraPermission": "Allow MorCare to access your camera."
         }
-      ]
+      ],
+      "react-native-reanimated/plugin"
     ],
     "splash": {
       "image": "./assets/splash-icon.png",

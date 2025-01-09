@@ -9,6 +9,7 @@ import {
   KeyboardAvoidingView, 
   Platform,
   SafeAreaView,
+  Image,
 } from 'react-native';
 import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 import AnimatedBackground from '../components/AnimatedBackground';
@@ -64,7 +65,10 @@ export default function LoginScreen({ navigation }) {
         style={styles.content}
       >
         <View style={styles.logoContainer}>
-          <Text style={styles.logoText}>MorCare</Text>
+          <Image 
+            source={require('../assets/morcares_logo.png')}
+            style={styles.logo}
+          />
           <Text style={styles.tagline}>Your Health, Our Priority</Text>
         </View>
 
@@ -140,18 +144,15 @@ const styles = StyleSheet.create({
     marginTop: 60,
     marginBottom: 40,
   },
-  logoText: {
-    fontSize: 42,
-    fontWeight: 'bold',
-    color: '#fff',
+  logo: {
+    width: 250,
+    height: 80,
+    resizeMode: 'contain',
     marginBottom: 10,
-    textShadowColor: 'rgba(0, 0, 0, 0.2)',
-    textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 4,
   },
   tagline: {
     fontSize: 16,
-    color: '#8B5CF6',
+    color: '#8c52ff',
     fontStyle: 'italic',
   },
   formContainer: {
@@ -183,12 +184,12 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   loginButton: {
-    backgroundColor: '#8B5CF6',
+    backgroundColor: '#8c52ff',
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
     marginTop: 10,
-    shadowColor: '#8B5CF6',
+    shadowColor: '#8c52ff',
     shadowOffset: {
       width: 0,
       height: 4,
@@ -210,7 +211,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   forgotPasswordText: {
-    color: '#8B5CF6',
+    color: '#8c52ff',
     fontSize: 14,
   },
   signupContainer: {
@@ -219,11 +220,11 @@ const styles = StyleSheet.create({
     marginTop: 30,
   },
   signupText: {
-    color: '#8B5CF6',
+    color: '#8c52ff',
     fontSize: 14,
   },
   signupLink: {
-    color: '#8B5CF6',
+    color: '#8c52ff',
     fontSize: 14,
     fontWeight: '600',
   },
