@@ -38,19 +38,19 @@ export default function LoginScreen({ navigation }) {
     } catch (error) {
       switch (error.code) {
         case 'auth/invalid-email':
-          setError('Invalid email address');
+          setError('❌ Please enter a valid email address');
           break;
         case 'auth/user-disabled':
-          setError('This account has been disabled');
+          setError('❌ This account has been suspended. Please contact support.');
           break;
         case 'auth/user-not-found':
-          setError('No account found with this email');
+          setError('❌ This email is not registered. Please sign up first!');
           break;
         case 'auth/wrong-password':
-          setError('Incorrect password');
+          setError('❌ Incorrect password. Please try again.');
           break;
         default:
-          setError('Unable to sign in. Please try again.');
+          setError('❌ Sign in failed. Please check your connection and try again.');
       }
     } finally {
       setLoading(false);
@@ -229,8 +229,15 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   errorText: {
-    color: '#FEE2E2',
+    color: '#FF3B30',
+    backgroundColor: '#FFE5E5',
+    padding: 10,
+    borderRadius: 8,
     marginBottom: 20,
     textAlign: 'center',
+    fontWeight: '500',
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: '#FF3B30',
   },
 });

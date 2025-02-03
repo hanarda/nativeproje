@@ -128,7 +128,7 @@ export default function TestInstructionsScreen({ navigation }) {
   });
 
   const handleTakeTest = () => {
-    navigation.navigate('Camera', {
+    navigation.navigate('ProductConfirmation', {
       presentation: 'fullScreenModal'
     });
   };

@@ -12,7 +12,7 @@ import {
   Dimensions,
   Alert,
 } from 'react-native';
-import { getAuth } from 'firebase/auth';
+import { getAuth, signOut } from 'firebase/auth';
 import { getFirestore, doc, getDoc, collection, query, where, getDocs } from 'firebase/firestore';
 import { Feather } from '@expo/vector-icons';
 import { Camera } from 'expo-camera';
@@ -156,7 +156,7 @@ export default function HomeScreen({ navigation }) {
         {
           text: "Yes",
           onPress: () => navigation.navigate('TestInstructions', {
-            nextScreen: 'Camera'
+            nextScreen: 'ProductConfirmation'
           }),
           style: "default"
         },
@@ -165,7 +165,7 @@ export default function HomeScreen({ navigation }) {
           onPress: async () => {
             const permitted = await requestCameraPermission();
             if (permitted) {
-              navigation.navigate('Camera', {
+              navigation.navigate('ProductConfirmation', {
                 presentation: 'fullScreenModal'
               });
             } else {
@@ -206,6 +206,28 @@ export default function HomeScreen({ navigation }) {
     setSelectedTip(tip);
     setTipModalVisible(true);
   };
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      navigation.replace('Login');
+    } catch (error) {
+      console.error('Error logging out:', error);
+    }
+  };
+
+  useEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <TouchableOpacity 
+          onPress={handleLogout}
+          style={{ marginRight: 16 }}
+        >
+          <Feather name="log-out" size={24} color="#fff" />
+        </TouchableOpacity>
+      ),
+    });
+  }, [navigation]);
 
   return (
     <SafeAreaView style={styles.container}>

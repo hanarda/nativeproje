@@ -481,6 +481,7 @@ const styles = StyleSheet.create({
   },
   ratingContainer: {
     marginBottom: 16,
+    marginTop: 16,
     alignItems: 'center',
   },
   ratingTitle: {

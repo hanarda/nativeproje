@@ -1,3 +1,4 @@
+// App.js
 import React, { useState, useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { NavigationContainer } from '@react-navigation/native';
@@ -11,6 +12,8 @@ import CameraScreen from './screens/CameraScreen';
 import ImageDetailScreen from './screens/ImageDetailScreen';
 import ProfileScreen from './screens/ProfileScreen';
 import TestInstructionsScreen from './screens/TestInstructionsScreen';
+import TimerScreen from './screens/TimerScreen';
+import ProductConfirmationScreen from './screens/ProductConfirmationScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -18,11 +21,8 @@ export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
-    // Check if the user is authenticated
-    // This could be a call to an authentication service or checking local storage
     const checkAuthStatus = async () => {
-      // Example: check local storage or an auth service
-      const userToken = await getUserToken(); // Replace with your auth check logic
+      const userToken = await getUserToken();
       setIsAuthenticated(!!userToken);
     };
 
@@ -41,6 +41,7 @@ export default function App() {
           <Stack.Screen name="Login" component={LoginScreen} />
           <Stack.Screen name="Signup" component={SignupScreen} />
           <Stack.Screen name="MainApp" component={TabNavigator} />
+          <Stack.Screen name="Timer" component={TimerScreen} />
           <Stack.Screen name="Camera" component={CameraScreen} />
           <Stack.Screen 
             name="ImageDetail" 
@@ -68,7 +69,14 @@ export default function App() {
           <Stack.Screen 
             name="TestInstructions" 
             component={TestInstructionsScreen}
-            
+          />
+          <Stack.Screen 
+            name="ProductConfirmation" 
+            component={ProductConfirmationScreen}
+            options={{
+              headerShown: false,
+              presentation: 'fullScreenModal'
+            }}
           />
         </Stack.Navigator>
       </NavigationContainer>
@@ -76,8 +84,6 @@ export default function App() {
   );
 }
 
-// Helper function to simulate checking authentication status
 async function getUserToken() {
-  // Replace this with your actual logic to get the user token
-  return null; // or return a token if authenticated
+  return null; // Replace with your auth logic
 }

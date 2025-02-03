@@ -14,7 +14,14 @@
           "cameraPermission": "Allow MorCare to access your camera."
         }
       ],
-      "react-native-reanimated/plugin"
+      "react-native-reanimated/plugin",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/morcares_logo.png",
+          "color": "#8c52ff"
+        }
+      ]
     ],
     "splash": {
       "image": "./assets/splash-icon.png",
@@ -24,7 +31,8 @@
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSCameraUsageDescription": "MorCare needs access to your camera to perform health tests"
+        "NSCameraUsageDescription": "MorCare needs access to your camera to perform health tests",
+        "UIBackgroundModes": ["fetch", "remote-notification"]
       }
     },
     "android": {
@@ -32,7 +40,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "permissions": ["CAMERA"]
+      "permissions": ["CAMERA", "NOTIFICATIONS", "BACKGROUND_FETCH"]
     },
     "web": {
       "favicon": "./assets/favicon.png"

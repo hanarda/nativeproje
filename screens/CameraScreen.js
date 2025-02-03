@@ -1,6 +1,6 @@
 // screens/CameraScreen.js
 import React, { useState, useRef } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, Button, Dimensions, Image, ActivityIndicator, Animated } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Button, Dimensions, Image, ActivityIndicator, Animated, Alert } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as MediaLibrary from 'expo-media-library';
 import { Ionicons } from '@expo/vector-icons';
@@ -103,17 +103,24 @@ export default function CameraScreen({ navigation }) {
   const saveToFirebase = async () => {
     try {
       if (currentSide === 'left') {
-        // Store left image and switch to right side
         setBothSideImages(prev => ({ ...prev, left: capturedImage }));
         setCurrentSide('right');
         setCapturedImage(null);
         return;
       }
 
-      // Show loading indicator
       setIsLoading(true);
 
-      // If we're here, we're saving the right side and both images are ready
+      // Check for internet connection before proceeding
+      const response = await fetch('https://www.google.com', { 
+        method: 'HEAD',
+        timeout: 5000
+      }).catch(() => null);
+
+      if (!response) {
+        throw new Error('No internet connection');
+      }
+
       const bothImages = {
         left: bothSideImages.left,
         right: capturedImage
@@ -177,6 +184,33 @@ export default function CameraScreen({ navigation }) {
     } catch (error) {
       setIsLoading(false);
       console.error('Error saving to Firebase:', error);
+      
+      Alert.alert(
+        'Error',
+        error.message === 'No internet connection' 
+          ? 'No internet connection detected. Please check your connection.'
+          : 'An error occurred while saving the images.',
+        [
+          {
+            text: 'Start Over',
+            onPress: () => {
+              setCapturedImage(null);
+              setBothSideImages({ left: null, right: null });
+              setCurrentSide('left');
+            }
+          },
+          {
+            text: 'Cancel',
+            onPress: () => {
+              navigation.reset({
+                index: 0,
+                routes: [{ name: 'MainApp' }],
+              });
+            },
+            style: 'cancel'
+          }
+        ]
+      );
     }
   };
 
@@ -185,10 +219,25 @@ export default function CameraScreen({ navigation }) {
   };
 
   const handleCancel = () => {
-    navigation.reset({
-      index: 0,
-      routes: [{ name: 'MainApp' }],
-    });
+    Alert.alert(
+      'Close Camera',
+      'Are you sure you want to close this screen? You will have to start the whole process from the very beginning.',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel'
+        },
+        {
+          text: 'Yes, Close',
+          onPress: () => {
+            navigation.reset({
+              index: 0,
+              routes: [{ name: 'MainApp' }],
+            });
+          }
+        }
+      ]
+    );
   };
 
   return (
@@ -253,6 +302,9 @@ export default function CameraScreen({ navigation }) {
               </View>
               
               <View style={styles.previewImageContainer}>
+                <Text style={styles.sideConfirmation}>
+                  Are you sure you took the {currentSide === 'left' ? 'left' : 'right'} side?
+                </Text>
                 <Image 
                   source={{ uri: capturedImage.uri }} 
                   style={styles.preview} 
@@ -474,5 +526,16 @@ const styles = StyleSheet.create({
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 5,
     zIndex: 1
+  },
+  sideConfirmation: {
+    color: 'white',
+    fontSize: 24,
+    fontWeight: '600',
+    marginBottom: 25,
+    marginTop: -70,
+    textAlign: 'center',
+    textShadowColor: 'rgba(0, 0, 0, 0.75)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 5,
   },
 });

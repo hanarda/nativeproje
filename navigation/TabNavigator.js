@@ -4,23 +4,12 @@ import { StyleSheet } from 'react-native';
 import HomeScreen from '../screens/HomeScreen';
 import HistoryScreen from '../screens/HistoryScreen';
 import { Feather } from '@expo/vector-icons';
-import { getAuth, signOut } from 'firebase/auth';
 import FAQScreen from '../screens/FAQScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigator({ navigation }) {
-  const handleLogout = async () => {
-    try {
-      const auth = getAuth();
-      await signOut(auth);
-      navigation.replace('Login');
-    } catch (error) {
-      console.error('Error logging out:', error);
-    }
-  };
-
   return (
     <Tab.Navigator
       screenOptions={{
@@ -77,21 +66,6 @@ export default function TabNavigator({ navigation }) {
         options={{
           tabBarIcon: ({ color }) => (
             <Feather name="help-circle" size={24} color={color} />
-          )
-        }}
-      />
-      <Tab.Screen 
-        name="Logout" 
-        component={EmptyScreen}
-        listeners={{
-          tabPress: (e) => {
-            e.preventDefault();
-            handleLogout();
-          },
-        }}
-        options={{
-          tabBarIcon: ({ color }) => (
-            <Feather name="log-out" size={24} color={color} />
           )
         }}
       />
