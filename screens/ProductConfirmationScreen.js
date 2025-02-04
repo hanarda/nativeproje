@@ -2,7 +2,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { StyleSheet, Text, View, Alert, Button } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
-import { getFirestore, collection, getDocs, addDoc, query, where } from 'firebase/firestore';
+import { getFirestore, collection, getDocs, addDoc, query, where, doc, updateDoc } from 'firebase/firestore';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function ProductConfirmationScreen({ navigation }) {
@@ -22,67 +22,150 @@ export default function ProductConfirmationScreen({ navigation }) {
     // Prevent multiple scans
     if (scanned || isProcessing) return;
 
+    console.log(`QR code scanned. Type: ${type} Data: "${data}"`);
+
     // Prevent the same QR code from being scanned multiple times in quick succession
     const now = Date.now();
-    if (lastScannedRef.current && lastScannedRef.current.data === data && 
-        now - lastScannedRef.current.timestamp < 5000) { // 5 seconds cooldown
+    if (
+      lastScannedRef.current &&
+      lastScannedRef.current.data === data &&
+      now - lastScannedRef.current.timestamp < 5000
+    ) {
       return;
     }
 
     // Update last scanned info
-    lastScannedRef.current = {
-      data,
-      timestamp: now
-    };
+    lastScannedRef.current = { data, timestamp: now };
 
     setScanned(true);
     setIsProcessing(true);
 
     try {
-      const db = getFirestore();
-      const testsRef = collection(db, 'Tests');
-      
-      // Check if QR code already exists in Firestore
-      const q = query(testsRef, where('qrLink', '==', data));
-      const querySnapshot = await getDocs(q);
-      
-      if (!querySnapshot.empty) {
+      // Use trim() and split by any whitespace (spaces, newlines, tabs, etc.)
+      // Expected QR code format: "www.bakircay.edu.tr 1 19.08.2026"
+      const qrParts = data.trim().split(/\s+/);
+      console.log("Parsed QR parts:", qrParts);
+
+      if (qrParts.length !== 3) {
+        console.error("QR code parsing error, expected 3 parts but got:", qrParts.length);
+        throw new Error(
+          "Invalid QR code format. Expected format: 'link productId productExpirationDate'"
+        );
+      }
+
+      const [link, productId, productExpirationDate] = qrParts;
+
+      // Validate productExpirationDate
+      // Expected format: "dd.mm.yyyy", e.g., "19.08.2026"
+      const dateParts = productExpirationDate.split(".");
+      if (dateParts.length !== 3) {
+        throw new Error("Invalid product expiration date format. Expected format: 'dd.mm.yyyy'");
+      }
+      const [dayStr, monthStr, yearStr] = dateParts;
+      const day = parseInt(dayStr, 10);
+      const month = parseInt(monthStr, 10);
+      const year = parseInt(yearStr, 10);
+
+      // Create a Date object for the expiration date
+      const expirationDateObj = new Date(year, month - 1, day);
+      const currentDate = new Date();
+
+      // If expiration date is in the past, warn the user and exit
+      if (expirationDateObj.getTime() < currentDate.getTime()) {
         Alert.alert(
-          'Product Already Used',
-          'This product was already used.',
+          "Expired Product",
+          "This product is expired and cannot be used.",
           [
             {
-              text: 'OK',
+              text: "OK",
               onPress: () => {
                 navigation.reset({
                   index: 0,
-                  routes: [{ name: 'MainApp' }],
+                  routes: [{ name: "MainApp" }],
                 });
               }
             }
           ],
           { cancelable: false }
         );
+        setScanned(false);
+        setIsProcessing(false);
+        // Do not reset lastScannedRef to prevent triggering the alert repeatedly.
+        return;
+      }
+
+      const db = getFirestore();
+      const testsRef = collection(db, "Tests");
+
+      // Check if this productId exists
+      const q = query(testsRef, where("productId", "==", productId));
+      const querySnapshot = await getDocs(q);
+
+      if (!querySnapshot.empty) {
+        // Get the existing document
+        const existingDoc = querySnapshot.docs[0];
+        const testData = existingDoc.data();
+
+        if (testData.testSuccessful) {
+          Alert.alert(
+            "Product Already Used",
+            "This product was already successfully used.",
+            [
+              {
+                text: "OK",
+                onPress: () => {
+                  navigation.reset({
+                    index: 0,
+                    routes: [{ name: "MainApp" }],
+                  });
+                }
+              }
+            ],
+            { cancelable: false }
+          );
+        } else {
+          // Update the existing document's scannedAt
+          await updateDoc(doc(db, "Tests", existingDoc.id), {
+            scannedAt: new Date().toISOString()
+          });
+
+          Alert.alert(
+            "Success",
+            "Product verified successfully!",
+            [
+              {
+                text: "OK",
+                onPress: () => {
+                  navigation.reset({
+                    index: 0,
+                    routes: [{ name: "Timer" }],
+                  });
+                }
+              }
+            ],
+            { cancelable: false }
+          );
+        }
       } else {
-        // Disable the camera view while processing
-        setScanned(true);
-        
-        // New QR code - add to Firestore
+        // Create new document only if productId doesn't exist
         await addDoc(testsRef, {
-          qrLink: data,
-          scannedAt: new Date().toISOString()
+          link,
+          productId,
+          productExpirationDate,
+          scannedAt: new Date().toISOString(),
+          testSuccessful: false
         });
 
         Alert.alert(
-          'Success',
-          'Product verified successfully!',
+          "Success",
+          "Product verified successfully!",
           [
             {
-              text: 'OK',
+              text: "OK",
               onPress: () => {
                 navigation.reset({
                   index: 0,
-                  routes: [{ name: 'Timer' }],
+                  routes: [{ name: "Timer" }],
                 });
               }
             }
@@ -91,13 +174,13 @@ export default function ProductConfirmationScreen({ navigation }) {
         );
       }
     } catch (error) {
-      console.error('Error processing QR code:', error);
+      console.error("Error processing QR code:", error);
       Alert.alert(
-        'Error',
-        'There was an error processing the QR code. Please try again.',
+        "Error",
+        "There was an error processing the QR code. Please try again.",
         [
           {
-            text: 'OK',
+            text: "OK",
             onPress: () => {
               setScanned(false);
               setIsProcessing(false);

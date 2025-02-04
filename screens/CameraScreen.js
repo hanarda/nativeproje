@@ -6,7 +6,7 @@ import * as MediaLibrary from 'expo-media-library';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImageManipulator from 'expo-image-manipulator';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { collection, addDoc, getFirestore } from 'firebase/firestore';
+import { collection, addDoc, getFirestore, query, where, getDocs, updateDoc, doc } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { StatusBar } from 'expo-status-bar';
 
@@ -146,41 +146,60 @@ export default function CameraScreen({ navigation }) {
       const rightUploadTask = await uploadBytes(rightStorageRef, rightBlob);
       const rightDownloadURL = await getDownloadURL(rightUploadTask.ref);
 
-      // Save both images' data in the same document
-      await addDoc(collection(db, 'Images'), {
-        userId: auth.currentUser.uid,
-        leftImage: {
-          imageUrl: leftDownloadURL,
-          filename: leftFilename,
-          width: bothImages.left.width,
-          height: bothImages.left.height
-        },
-        rightImage: {
-          imageUrl: rightDownloadURL,
-          filename: rightFilename,
-          width: bothImages.right.width,
-          height: bothImages.right.height
-        },
-        createdAt: new Date().toISOString()
-      });
+      // Get the most recent incomplete test to get its productId
+      const testsRef = collection(db, 'Tests');
+      const q = query(testsRef, where('testSuccessful', '==', false));
+      const querySnapshot = await getDocs(q);
+      
+      if (!querySnapshot.empty) {
+        // Get the most recent incomplete test
+        const sortedDocs = querySnapshot.docs.sort((a, b) => 
+          b.data().scannedAt.localeCompare(a.data().scannedAt)
+        );
+        const mostRecentTest = sortedDocs[0];
+        const testData = mostRecentTest.data();
+        
+        // Save images document with productId
+        await addDoc(collection(db, 'Images'), {
+          userId: auth.currentUser.uid,
+          productId: testData.productId, // Add productId to Images document
+          leftImage: {
+            imageUrl: leftDownloadURL,
+            filename: leftFilename,
+            width: bothImages.left.width,
+            height: bothImages.left.height
+          },
+          rightImage: {
+            imageUrl: rightDownloadURL,
+            filename: rightFilename,
+            width: bothImages.right.width,
+            height: bothImages.right.height
+          },
+          createdAt: new Date().toISOString()
+        });
 
-      // Reset everything
-      setCapturedImage(null);
-      setBothSideImages({ left: null, right: null });
-      setCurrentSide('left');
-      setIsLoading(false);
+        // Update the test document
+        await updateDoc(doc(db, 'Tests', mostRecentTest.id), {
+          testSuccessful: true
+        });
 
-      // First reset to MainApp
-      navigation.reset({
-        index: 0,
-        routes: [{ name: 'MainApp' }],
-      });
+        // Reset everything
+        setCapturedImage(null);
+        setBothSideImages({ left: null, right: null });
+        setCurrentSide('left');
+        setIsLoading(false);
 
-      // Then explicitly navigate to History tab
-      navigation.navigate('MainApp', {
-        screen: 'History'
-      });
+        // First reset to MainApp
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'MainApp' }],
+        });
 
+        // Then explicitly navigate to History tab
+        navigation.navigate('MainApp', {
+          screen: 'History'
+        });
+      }
     } catch (error) {
       setIsLoading(false);
       console.error('Error saving to Firebase:', error);
