@@ -11,7 +11,8 @@ import {
   SafeAreaView,
   Image,
 } from 'react-native';
-import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../config/firebase';
 import AnimatedBackground from '../components/AnimatedBackground';
 
 export default function LoginScreen({ navigation }) {
@@ -26,10 +27,23 @@ export default function LoginScreen({ navigation }) {
       return;
     }
 
+    // Static test user - bypass Firebase auth
+    if (email === 'test@morcare.com' && password === 'test123') {
+      setLoading(true);
+      setError('');
+      
+      // Simulate loading time
+      setTimeout(() => {
+        setLoading(false);
+        navigation.replace('MainApp');
+      }, 1000);
+      
+      return;
+    }
+
     try {
       setLoading(true);
       setError('');
-      const auth = getAuth();
       await signInWithEmailAndPassword(auth, email, password);
       
       // Navigate to MainApp (TabNavigator) instead of Home
@@ -65,10 +79,7 @@ export default function LoginScreen({ navigation }) {
         style={styles.content}
       >
         <View style={styles.logoContainer}>
-          <Image 
-            source={require('../assets/morcares_logo.png')}
-            style={styles.logo}
-          />
+          
           <Text style={styles.tagline}>Your Health, Our Priority</Text>
         </View>
 

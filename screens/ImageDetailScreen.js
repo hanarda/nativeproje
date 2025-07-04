@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   StyleSheet, 
   View, 
@@ -17,6 +17,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Feather } from '@expo/vector-icons';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Svg, Circle } from 'react-native-svg';
+import { getFirestore, collection, query, where, getDocs } from 'firebase/firestore';
+import { getStorage, ref, getDownloadURL } from 'firebase/storage';
 
 // ============================================================================
 // Constants
@@ -85,12 +87,83 @@ const SimilarityIndicator = ({ percentage }) => {
 // Main Component
 // ============================================================================
 export default function ImageDetailScreen({ route, navigation }) {
-  // State
   const { imageData } = route.params;
   const [leftImageLoading, setLeftImageLoading] = useState(true);
   const [rightImageLoading, setRightImageLoading] = useState(true);
+  const [analysisResults, setAnalysisResults] = useState([]);
+  const [loadingAnalysis, setLoadingAnalysis] = useState(true);
   const [showOverlay, setShowOverlay] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
+
+  // Fetch analysis results
+  useEffect(() => {
+    const fetchAnalysisResults = async () => {
+      try {
+        const db = getFirestore();
+        const storage = getStorage();
+        const croppedImagesRef = collection(db, 'CroppedImages');
+        
+        // Create query to find the matching document
+        const q = query(
+          croppedImagesRef,
+          where('userId', '==', imageData.userId),
+          where('productId', '==', imageData.productId)
+        );
+        
+        const querySnapshot = await getDocs(q);
+        
+        if (!querySnapshot.empty) {
+          // Sort by createdAt to get the most recent document
+          const docs = querySnapshot.docs.sort((a, b) => 
+            b.data().createdAt.localeCompare(a.data().createdAt)
+          );
+          
+          const mostRecentDoc = docs[0].data();
+          console.log('Found document:', mostRecentDoc);
+
+          // Get authenticated URLs for each analysis result
+          const authenticatedUrls = await Promise.all(
+            mostRecentDoc.analysisResults.map(async (url) => {
+              try {
+                // Extract the path after '/analysis_results/'
+                const pathMatch = url.match(/\/analysis_results\/(.*)/);
+                if (!pathMatch) {
+                  console.error('Invalid URL format:', url);
+                  return null;
+                }
+                const storagePath = `analysis_results/${pathMatch[1]}`;
+                const storageRef = ref(storage, storagePath);
+                return await getDownloadURL(storageRef);
+              } catch (error) {
+                console.error('Error getting download URL:', error);
+                return null;
+              }
+            })
+          );
+
+          // Filter out any null values from failed URL fetches
+          const validUrls = authenticatedUrls.filter(url => url !== null);
+          setAnalysisResults(validUrls);
+        } else {
+          console.log('No analysis results found');
+        }
+      } catch (error) {
+        console.error('Error fetching analysis results:', error);
+      } finally {
+        setLoadingAnalysis(false);
+      }
+    };
+
+    if (imageData?.userId && imageData?.productId) {
+      fetchAnalysisResults();
+    }
+  }, [imageData?.userId, imageData?.productId]);
+
+  // Add debugging
+  useEffect(() => {
+    console.log('ImageData:', imageData);
+    console.log('Analysis Results:', analysisResults);
+  }, [imageData, analysisResults]);
 
   // Helper Functions
   const renderImageSection = (imageUrl, side, loading, setLoading) => (
@@ -190,80 +263,82 @@ export default function ImageDetailScreen({ route, navigation }) {
     </Modal>
   );
 
-  const DifferencesAnalysis = () => (
-    <Animated.View 
-      entering={FadeInDown.delay(300).duration(800)}
-      style={styles.differencesSection}
-    >
-      <View style={styles.differenceHeader}>
-        <View style={styles.differenceIconContainer}>
-          <Feather name="alert-circle" size={24} color="#8c52ff" />
-        </View>
-        <Text style={styles.differenceTitle}>Key Differences</Text>
-      </View>
+  const AnalysisResults = () => {
+    if (loadingAnalysis) {
+      return (
+        <Animated.View 
+          entering={FadeInDown.delay(300).duration(800)}
+          style={styles.analysisSection}
+        >
+          <View style={styles.differenceHeader}>
+            <View style={styles.differenceIconContainer}>
+              <Feather name="thermometer" size={24} color="#8c52ff" />
+            </View>
+            <Text style={styles.differenceTitle}>Temperature Analysis</Text>
+          </View>
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color="#8c52ff" />
+            <Text style={styles.loadingText}>Loading analysis...</Text>
+          </View>
+        </Animated.View>
+      );
+    }
 
-      {/* Difference Cards */}
-      <ScrollView 
-        horizontal 
-        showsHorizontalScrollIndicator={false}
-        style={styles.differencesScroll}
+    if (!analysisResults || analysisResults.length === 0) {
+      return (
+        <Animated.View 
+          entering={FadeInDown.delay(300).duration(800)}
+          style={styles.analysisSection}
+        >
+          <View style={styles.differenceHeader}>
+            <View style={styles.differenceIconContainer}>
+              <Feather name="thermometer" size={24} color="#8c52ff" />
+            </View>
+            <Text style={styles.differenceTitle}>Temperature Analysis</Text>
+          </View>
+          <View style={styles.noAnalysisContainer}>
+            <Text style={styles.noAnalysisText}>No analysis results available</Text>
+          </View>
+        </Animated.View>
+      );
+    }
+
+    return (
+      <Animated.View 
+        entering={FadeInDown.delay(300).duration(800)}
+        style={styles.analysisSection}
       >
-        {/* Color Difference Card */}
-        <View style={styles.differenceCard}>
-          <View style={styles.cardHeader}>
-            <Feather name="droplet" size={20} color="#8c52ff" />
-            <Text style={styles.cardTitle}>Color Variation</Text>
+        <View style={styles.differenceHeader}>
+          <View style={styles.differenceIconContainer}>
+            <Feather name="thermometer" size={24} color="#8c52ff" />
           </View>
-          <View style={styles.cardContent}>
-            <View style={styles.colorCompare}>
-              <View style={[styles.colorBox, { backgroundColor: '#FFB4B4' }]} />
-              <Feather name="arrow-right" size={16} color="#6B7280" />
-              <View style={[styles.colorBox, { backgroundColor: '#FF7676' }]} />
-            </View>
-            <Text style={styles.cardDescription}>12% color shift detected in upper region</Text>
-          </View>
+          <Text style={styles.differenceTitle}>Temperature Analysis</Text>
         </View>
 
-        {/* Pattern Difference Card */}
-        <View style={styles.differenceCard}>
-          <View style={styles.cardHeader}>
-            <Feather name="grid" size={20} color="#8c52ff" />
-            <Text style={styles.cardTitle}>Pattern Change</Text>
-          </View>
-          <View style={styles.cardContent}>
-            <View style={styles.patternIndicator}>
-              <View style={styles.patternDot} />
-              <View style={styles.patternLine} />
-              <View style={styles.patternDot} />
+        <ScrollView 
+          horizontal 
+          showsHorizontalScrollIndicator={false}
+          style={styles.analysisScroll}
+        >
+          {analysisResults.map((imageUrl, index) => (
+            <View key={index} style={styles.analysisCard}>
+              <Image 
+                source={{ uri: imageUrl }}
+                style={[
+                  styles.analysisImage,
+                ]}
+                resizeMode="contain"
+              />
+              <Text style={styles.analysisLabel}>Region {index + 1}</Text>
+              <Text style={styles.analysisDescription}>
+                Temperature distribution analysis
+              </Text>
             </View>
-            <Text style={styles.cardDescription}>Minor pattern shift in central area</Text>
-          </View>
-        </View>
-
-        {/* Texture Difference Card */}
-        <View style={styles.differenceCard}>
-          <View style={styles.cardHeader}>
-            <Feather name="layers" size={20} color="#8c52ff" />
-            <Text style={styles.cardTitle}>Texture Analysis</Text>
-          </View>
-          <View style={styles.cardContent}>
-            <View style={styles.textureGrid}>
-              {[...Array(9)].map((_, i) => (
-                <View 
-                  key={i} 
-                  style={[
-                    styles.textureCell, 
-                    i % 3 === 1 && styles.textureCellHighlight
-                  ]} 
-                />
-              ))}
-            </View>
-            <Text style={styles.cardDescription}>Texture variance in highlighted regions</Text>
-          </View>
-        </View>
-      </ScrollView>
-    </Animated.View>
-  );
+          ))}
+        </ScrollView>
+      </Animated.View>
+    );
+  };
 
   // Render
   return (
@@ -327,7 +402,7 @@ export default function ImageDetailScreen({ route, navigation }) {
           </View>
         </View>
 
-        <DifferencesAnalysis />
+        <AnalysisResults />
 
         {/* Similarity Score */}
         <View style={styles.analysisSection}>
@@ -664,11 +739,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 
-  differencesSection: {
-    marginTop: 24,
-    marginBottom: 24,
-  },
-
   differenceHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -689,96 +759,75 @@ const styles = StyleSheet.create({
     color: '#1F2937',
   },
 
-  differencesScroll: {
+  analysisScroll: {
     paddingLeft: 20,
   },
 
-  differenceCard: {
+  analysisCard: {
     backgroundColor: 'white',
     borderRadius: 16,
-    padding: 16,
+    padding: 12,
     marginRight: 16,
-    width: 200,
+    width: 250,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 3,
-  },
-
-  cardHeader: {
-    flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 12,
   },
 
-  cardTitle: {
-    marginLeft: 8,
+  loadingContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#f3f4f6',
+    borderRadius: 8,
+  },
+
+  hiddenImage: {
+    opacity: 0,
+  },
+
+  analysisImage: {
+    width: '100%',
+    height: 200,
+    borderRadius: 8,
+    backgroundColor: '#f3f4f6',
+  },
+
+  analysisLabel: {
+    marginTop: 8,
     fontSize: 16,
     fontWeight: '600',
     color: '#1F2937',
   },
 
-  cardContent: {
+  noAnalysisContainer: {
+    padding: 20,
     alignItems: 'center',
+    justifyContent: 'center',
   },
-
-  cardDescription: {
-    fontSize: 14,
+  noAnalysisText: {
+    fontSize: 16,
     color: '#6B7280',
     textAlign: 'center',
-    marginTop: 12,
   },
 
-  colorCompare: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
+  analysisDescription: {
+    fontSize: 12,
+    color: '#6B7280',
+    textAlign: 'center',
+    marginTop: 4,
   },
 
-  colorBox: {
-    width: 40,
-    height: 40,
-    borderRadius: 8,
-    borderWidth: 2,
-    borderColor: '#E5E7EB',
-  },
-
-  patternIndicator: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
-
-  patternDot: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    backgroundColor: '#8c52ff',
-  },
-
-  patternLine: {
-    width: 100,
-    height: 2,
-    backgroundColor: '#8c52ff',
-  },
-
-  textureGrid: {
-    width: 120,
-    height: 120,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 4,
-  },
-
-  textureCell: {
-    width: 36,
-    height: 36,
-    backgroundColor: '#E5E7EB',
-    borderRadius: 6,
-  },
-
-  textureCellHighlight: {
-    backgroundColor: '#8c52ff',
-  },
+  loadingText: {
+    marginTop: 8,
+    fontSize: 14,
+    color: '#6B7280',
+  }
 });

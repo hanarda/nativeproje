@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StyleSheet } from 'react-native';
 import HomeScreen from '../screens/HomeScreen';
 import HistoryScreen from '../screens/HistoryScreen';
+import StoreScreen from '../screens/StoreScreen';
 import { Feather } from '@expo/vector-icons';
 import FAQScreen from '../screens/FAQScreen';
 import ProfileScreen from '../screens/ProfileScreen';
@@ -43,14 +44,15 @@ export default function TabNavigator({ navigation }) {
       />
       <Tab.Screen 
         name="Store" 
-        component={EmptyScreen}
+        component={StoreScreen}
         options={{
           tabBarIcon: ({ color }) => (
             <Feather name="shopping-bag" size={24} color={color} />
-          )
+          ),
+          title: 'Store'
         }}
       />
-      <Tab.Screen 
+      {/* <Tab.Screen 
         name="Profile" 
         component={ProfileScreen}
         options={{
@@ -59,7 +61,7 @@ export default function TabNavigator({ navigation }) {
           ),
           title: 'Profile'
         }}
-      />
+      /> */}
       <Tab.Screen 
         name="FAQ" 
         component={FAQScreen}
@@ -85,8 +87,9 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
     shadowRadius: 3,
-    height: 60,
+    height: 65,
     paddingBottom: 8,
+
   },
   header: {
     backgroundColor: '#8c52ff',

@@ -1,0 +1,9 @@
+firebase-admin
+firebase-functions
+opencv-python-headless
+Pillow
+requests
+numpy
+scikit-image
+matplotlib
+scikit-learn

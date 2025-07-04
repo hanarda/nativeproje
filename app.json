@@ -21,6 +21,17 @@
           "icon": "./assets/morcares_logo.png",
           "color": "#8c52ff"
         }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static",
+            "podfileProperties": {
+          "use_modular_headers!": true
+        }
+          }
+        }
       ]
     ],
     "splash": {

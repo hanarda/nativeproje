@@ -1,0 +1,94 @@
+[debug] [2025-02-19T09:38:47.080Z] ----------------------------------------------------------------------
+[debug] [2025-02-19T09:38:47.081Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\emree\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only functions --debug
+[debug] [2025-02-19T09:38:47.082Z] CLI Version:   13.31.1
+[debug] [2025-02-19T09:38:47.082Z] Platform:      win32
+[debug] [2025-02-19T09:38:47.082Z] Node Version:  v20.17.0
+[debug] [2025-02-19T09:38:47.082Z] Time:          Wed Feb 19 2025 12:38:47 GMT+0300 (GMT+03:00)
+[debug] [2025-02-19T09:38:47.082Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-02-19T09:38:47.193Z] Object "/functions" in "firebase.json" has unknown property: {"additionalProperty":"memory"}
+[debug] [2025-02-19T09:38:47.194Z] Field "/functions" in "firebase.json" is possibly invalid: must be array
+[debug] [2025-02-19T09:38:47.195Z] Field "/functions" in "firebase.json" is possibly invalid: must match a schema in anyOf
+[debug] [2025-02-19T09:38:47.198Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-02-19T09:38:47.198Z] > authorizing via signed-in user (morcaresyou@gmail.com)
+[debug] [2025-02-19T09:38:47.198Z] [iam] checking project morcares-c6a44 for permissions ["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]
+[debug] [2025-02-19T09:38:47.199Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:47.199Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:47.200Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/morcares-c6a44:testIamPermissions [none]
+[debug] [2025-02-19T09:38:47.201Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/morcares-c6a44:testIamPermissions x-goog-quota-user=projects/morcares-c6a44
+[debug] [2025-02-19T09:38:47.201Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/morcares-c6a44:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2025-02-19T09:38:48.264Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/morcares-c6a44:testIamPermissions 200
+[debug] [2025-02-19T09:38:48.265Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/morcares-c6a44:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2025-02-19T09:38:48.266Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:48.267Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:48.268Z] >>> [apiv2][query] POST https://iam.googleapis.com/v1/projects/morcares-c6a44/serviceAccounts/morcares-c6a44@appspot.gserviceaccount.com:testIamPermissions [none]
+[debug] [2025-02-19T09:38:48.268Z] >>> [apiv2][body] POST https://iam.googleapis.com/v1/projects/morcares-c6a44/serviceAccounts/morcares-c6a44@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[debug] [2025-02-19T09:38:49.291Z] <<< [apiv2][status] POST https://iam.googleapis.com/v1/projects/morcares-c6a44/serviceAccounts/morcares-c6a44@appspot.gserviceaccount.com:testIamPermissions 200
+[debug] [2025-02-19T09:38:49.292Z] <<< [apiv2][body] POST https://iam.googleapis.com/v1/projects/morcares-c6a44/serviceAccounts/morcares-c6a44@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[info] 
+[info] === Deploying to 'morcares-c6a44'...
+[info] 
+[info] i  deploying functions 
+[debug] [2025-02-19T09:38:49.297Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:49.298Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:49.298Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/morcares-c6a44 [none]
+[debug] [2025-02-19T09:38:49.540Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/morcares-c6a44 200
+[debug] [2025-02-19T09:38:49.541Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/morcares-c6a44 {"projectNumber":"916461541811","projectId":"morcares-c6a44","lifecycleState":"ACTIVE","name":"morcares","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2025-01-21T13:00:27.791439Z"}
+[info] i  functions: preparing codebase default for deployment 
+[info] i  functions: ensuring required API cloudfunctions.googleapis.com is enabled... 
+[debug] [2025-02-19T09:38:49.544Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:49.544Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:49.545Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:49.545Z] Checked if tokens are valid: true, expires at: 1739961501961
+[info] i  functions: ensuring required API cloudbuild.googleapis.com is enabled... 
+[debug] [2025-02-19T09:38:49.546Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:49.547Z] Checked if tokens are valid: true, expires at: 1739961501961
+[info] i  artifactregistry: ensuring required API artifactregistry.googleapis.com is enabled... 
+[debug] [2025-02-19T09:38:49.548Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:49.549Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:49.549Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/cloudfunctions.googleapis.com [none]
+[debug] [2025-02-19T09:38:49.549Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/cloudfunctions.googleapis.com x-goog-quota-user=projects/morcares-c6a44
+[debug] [2025-02-19T09:38:49.552Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/runtimeconfig.googleapis.com [none]
+[debug] [2025-02-19T09:38:49.553Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/runtimeconfig.googleapis.com x-goog-quota-user=projects/morcares-c6a44
+[debug] [2025-02-19T09:38:49.555Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/cloudbuild.googleapis.com [none]
+[debug] [2025-02-19T09:38:49.556Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/cloudbuild.googleapis.com x-goog-quota-user=projects/morcares-c6a44
+[debug] [2025-02-19T09:38:49.558Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/artifactregistry.googleapis.com [none]
+[debug] [2025-02-19T09:38:49.559Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/artifactregistry.googleapis.com x-goog-quota-user=projects/morcares-c6a44
+[debug] [2025-02-19T09:38:50.742Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/cloudbuild.googleapis.com 200
+[debug] [2025-02-19T09:38:50.743Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/cloudbuild.googleapis.com [omitted]
+[info] +  functions: required API cloudbuild.googleapis.com is enabled 
+[debug] [2025-02-19T09:38:50.745Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/artifactregistry.googleapis.com 200
+[debug] [2025-02-19T09:38:50.746Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/artifactregistry.googleapis.com [omitted]
+[info] +  artifactregistry: required API artifactregistry.googleapis.com is enabled 
+[debug] [2025-02-19T09:38:50.758Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/runtimeconfig.googleapis.com 200
+[debug] [2025-02-19T09:38:50.758Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/runtimeconfig.googleapis.com [omitted]
+[debug] [2025-02-19T09:38:50.759Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/cloudfunctions.googleapis.com 200
+[debug] [2025-02-19T09:38:50.759Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/morcares-c6a44/services/cloudfunctions.googleapis.com [omitted]
+[info] +  functions: required API cloudfunctions.googleapis.com is enabled 
+[debug] [2025-02-19T09:38:50.759Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:50.760Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:50.760Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/morcares-c6a44/adminSdkConfig [none]
+[debug] [2025-02-19T09:38:51.605Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/morcares-c6a44/adminSdkConfig 200
+[debug] [2025-02-19T09:38:51.606Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/morcares-c6a44/adminSdkConfig {"projectId":"morcares-c6a44","storageBucket":"morcares-c6a44.firebasestorage.app"}
+[debug] [2025-02-19T09:38:51.606Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:51.607Z] Checked if tokens are valid: true, expires at: 1739961501961
+[debug] [2025-02-19T09:38:51.607Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/morcares-c6a44/configs [none]
+[debug] [2025-02-19T09:38:52.009Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/morcares-c6a44/configs 200
+[debug] [2025-02-19T09:38:52.010Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/morcares-c6a44/configs {}
+[debug] [2025-02-19T09:38:52.012Z] Customer code is not Node
+[debug] [2025-02-19T09:38:52.014Z] Validating python source
+[debug] [2025-02-19T09:38:52.015Z] Building python source
+[info] i  functions: Loading and analyzing source code for codebase default to determine what to deploy 
+[debug] [2025-02-19T09:38:52.018Z] Could not find functions.yaml. Must use http discovery
+[debug] [2025-02-19T09:38:52.032Z] Running command with virtualenv: command="C:\Users\emree\Desktop\mobile app github\MorCareMobileApp\functions\venv\Scripts\activate.bat", args=["","&&","python.exe","-c","\"import firebase_functions; import os; print(os.path.dirname(firebase_functions.__file__))\""]
+[debug] [2025-02-19T09:38:52.188Z] stderr: Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'firebase_functions'
+
+[debug] [2025-02-19T09:38:52.448Z] Error: spawn "C:\Users\emree\Desktop\mobile app github\MorCareMobileApp\functions\venv\Scripts\activate.bat" ENOENT
+    at notFoundError (C:\Users\emree\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\cross-spawn\lib\enoent.js:6:26)
+    at verifyENOENT (C:\Users\emree\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\cross-spawn\lib\enoent.js:40:16)
+    at cp.emit (C:\Users\emree\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\cross-spawn\lib\enoent.js:27:25)
+    at ChildProcess._handle.onexit (node:internal/child_process:294:12)
+[error] 
+[error] Error: An unexpected error has occurred.

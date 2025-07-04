@@ -9,6 +9,7 @@ import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { collection, addDoc, getFirestore, query, where, getDocs, updateDoc, doc } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { StatusBar } from 'expo-status-bar';
+import { getFunctions, httpsCallable } from 'firebase/functions'; // New import for HTTPS callable functions
 
 // Get screen dimensions
 const windowWidth = Dimensions.get('window').width;
@@ -126,43 +127,40 @@ export default function CameraScreen({ navigation }) {
         right: capturedImage
       };
 
-      // Upload both images
       const storage = getStorage();
       const db = getFirestore();
       const auth = getAuth();
       const timestamp = Date.now();
 
-      // Upload left image
+      // Upload original images first
       const leftBlob = await (await fetch(bothImages.left.uri)).blob();
-      const leftFilename = `images/${auth.currentUser.uid}/${timestamp}_left.jpg`;
+      const leftFilename = `original_images/${auth.currentUser.uid}/${timestamp}_left.jpg`;
       const leftStorageRef = ref(storage, leftFilename);
-      const leftUploadTask = await uploadBytes(leftStorageRef, leftBlob);
-      const leftDownloadURL = await getDownloadURL(leftUploadTask.ref);
+      await uploadBytes(leftStorageRef, leftBlob);
+      const leftDownloadURL = await getDownloadURL(leftStorageRef);
 
-      // Upload right image
       const rightBlob = await (await fetch(bothImages.right.uri)).blob();
-      const rightFilename = `images/${auth.currentUser.uid}/${timestamp}_right.jpg`;
+      const rightFilename = `original_images/${auth.currentUser.uid}/${timestamp}_right.jpg`;
       const rightStorageRef = ref(storage, rightFilename);
-      const rightUploadTask = await uploadBytes(rightStorageRef, rightBlob);
-      const rightDownloadURL = await getDownloadURL(rightUploadTask.ref);
+      await uploadBytes(rightStorageRef, rightBlob);
+      const rightDownloadURL = await getDownloadURL(rightStorageRef);
 
-      // Get the most recent incomplete test to get its productId
+      // Get the most recent incomplete test
       const testsRef = collection(db, 'Tests');
       const q = query(testsRef, where('testSuccessful', '==', false));
       const querySnapshot = await getDocs(q);
       
       if (!querySnapshot.empty) {
-        // Get the most recent incomplete test
         const sortedDocs = querySnapshot.docs.sort((a, b) => 
           b.data().scannedAt.localeCompare(a.data().scannedAt)
         );
         const mostRecentTest = sortedDocs[0];
         const testData = mostRecentTest.data();
         
-        // Save images document with productId
-        await addDoc(collection(db, 'Images'), {
+        // Save original images document
+        const imagesDoc = await addDoc(collection(db, 'Images'), {
           userId: auth.currentUser.uid,
-          productId: testData.productId, // Add productId to Images document
+          productId: testData.productId,
           leftImage: {
             imageUrl: leftDownloadURL,
             filename: leftFilename,
@@ -178,9 +176,24 @@ export default function CameraScreen({ navigation }) {
           createdAt: new Date().toISOString()
         });
 
+        // Immediately call the HTTPS function to process/crop the images
+        const functions = getFunctions();
+        const cropImages = httpsCallable(functions, 'crop_images');
+        const cropResponse = await cropImages({
+          leftImageUrl: leftDownloadURL,
+          rightImageUrl: rightDownloadURL,
+          userId: auth.currentUser.uid,
+          productId: testData.productId
+        });
+
+        // Extract all returned data
+        const { croppedUrls, analysisResults, docId } = cropResponse.data;
+
         // Update the test document
         await updateDoc(doc(db, 'Tests', mostRecentTest.id), {
-          testSuccessful: true
+          testSuccessful: true,
+          analysisComplete: true,
+          analysisResultsId: docId
         });
 
         // Reset everything
@@ -192,12 +205,21 @@ export default function CameraScreen({ navigation }) {
         // First reset to MainApp
         navigation.reset({
           index: 0,
-          routes: [{ name: 'MainApp' }],
-        });
-
-        // Then explicitly navigate to History tab
-        navigation.navigate('MainApp', {
-          screen: 'History'
+          routes: [{ 
+            name: 'MainApp',
+            params: {
+              screen: 'History',
+              params: {
+                newImageData: {
+                  leftImage: { imageUrl: croppedUrls.left },
+                  rightImage: { imageUrl: croppedUrls.right },
+                  analysisResults: analysisResults,
+                  createdAt: new Date().toISOString(),
+                  docId: docId
+                }
+              }
+            }
+          }],
         });
       }
     } catch (error) {

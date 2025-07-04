@@ -11,6 +11,7 @@ import {
   FlatList,
   Dimensions,
   Alert,
+  Image,
 } from 'react-native';
 import { getAuth, signOut } from 'firebase/auth';
 import { getFirestore, doc, getDoc, collection, query, where, getDocs } from 'firebase/firestore';
@@ -43,6 +44,7 @@ export default function HomeScreen({ navigation }) {
   const [accuracy, setAccuracy] = useState('95%');
   const [selectedTip, setSelectedTip] = useState(null);
   const [tipModalVisible, setTipModalVisible] = useState(false);
+  const [photoURL, setPhotoURL] = useState(null);
 
   const cardsData = [
     {
@@ -50,7 +52,7 @@ export default function HomeScreen({ navigation }) {
       title: 'Your Health Status',
       text: 'Regular health monitoring helps maintain your well-being. Start a new test to check your current status.',
       icon: 'activity',
-      gradient: ['#8c52ff', '#6D28D9']
+      gradient: ['#8c52ff', '#7C3AED']
     },
     {
       id: '2',
@@ -64,7 +66,7 @@ export default function HomeScreen({ navigation }) {
       title: 'Health Insights',
       text: 'Get personalized recommendations and insights based on your test results and health data.',
       icon: 'bar-chart-2',
-      gradient: ['#10B981', '#047857']
+      gradient: ['#10B981', '#059669']
     },
   ];
 
@@ -83,16 +85,18 @@ export default function HomeScreen({ navigation }) {
   });
 
   useEffect(() => {
-    const fetchUserName = async () => {
+    const fetchUserData = async () => {
       try {
         if (user) {
           const db = getFirestore();
           const userDoc = await getDoc(doc(db, 'Users', user.uid));
           
           if (userDoc.exists()) {
-            const { firstName, lastName } = userDoc.data();
+            const userData = userDoc.data();
+            const { firstName, lastName, photoURL: userPhotoURL } = userData;
             const fullName = `${firstName || ''} ${lastName || ''}`.trim();
             setUserName(fullName);
+            setPhotoURL(userPhotoURL || null);
           }
         }
       } catch (error) {
@@ -102,7 +106,7 @@ export default function HomeScreen({ navigation }) {
       }
     };
 
-    fetchUserName();
+    fetchUserData();
   }, [user]);
 
   useEffect(() => {
@@ -253,7 +257,14 @@ export default function HomeScreen({ navigation }) {
                     <Animated.View 
                       entering={FadeInDown.duration(800).springify()} 
                     >
-                      <Feather name="smile" size={24} color="#8c52ff" />
+                      {photoURL ? (
+                        <Image 
+                          source={{ uri: photoURL }} 
+                          style={styles.profileImage} 
+                        />
+                      ) : (
+                        <Feather name="smile" size={24} color="#8c52ff" />
+                      )}
                     </Animated.View>
                   </TouchableOpacity>
                   <Animated.Text 
@@ -465,6 +476,10 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 8,
     marginRight: 12,
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   greetingText: {
     fontSize: 18,
@@ -503,7 +518,7 @@ const styles = StyleSheet.create({
     marginTop: -30,
   },
   card: {
-    backgroundColor: 'white',
+    backgroundColor: '#FAF3E8',
     borderRadius: 20,
     marginVertical: 10,
     shadowColor: '#000',
@@ -520,11 +535,12 @@ const styles = StyleSheet.create({
   },
   cardContent: {
     padding: 20,
+    backgroundColor: '#FFFFFF',
+    flex: 1,
+    height: '100%',
   },
   cardIconContainer: {
     padding: 16,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
     height: 60,
@@ -541,9 +557,8 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   addButton: {
-    backgroundColor: '#8c52ff',
     borderRadius: 12,
-    padding: 16,
+    marginBottom: 20,
     shadowColor: '#8c52ff',
     shadowOffset: {
       width: 0,
@@ -552,7 +567,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.3,
     shadowRadius: 4.65,
     elevation: 8,
-    marginBottom: 20,
   },
   buttonContent: {
     flexDirection: 'row',
@@ -660,32 +674,9 @@ const styles = StyleSheet.create({
     color: '#8c52ff',
     marginTop: 5,
   },
-  card: {
-    backgroundColor: 'rgba(255, 255, 255, 0.9)',
-    borderWidth: 1,
-    borderColor: 'rgba(139, 92, 246, 0.1)',
-  },
   buttonGradient: {
     borderRadius: 12,
     padding: 16,
-  },
-  addButton: {
-    marginHorizontal: 20,
-    marginBottom: 20,
-    borderRadius: 12,
-    shadowColor: '#8c52ff',
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 4.65,
-    elevation: 8,
-  },
-  tipCard: {
-    backgroundColor: 'rgba(255, 255, 255, 0.9)',
-    borderWidth: 1,
-    borderColor: 'rgba(139, 92, 246, 0.1)',
   },
   helpButton: {
     marginHorizontal: 20,
@@ -705,5 +696,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
     marginLeft: 8,
+  },
+  profileImage: {
+    width: 48,
+    height: 48,
+    borderRadius: 36,
   },
 });
