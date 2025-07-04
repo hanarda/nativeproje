@@ -73,7 +73,7 @@ export default function LoginScreen({ navigation }) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <AnimatedBackground />
+      <AnimatedBackground style={StyleSheet.absoluteFill} />
       <KeyboardAvoidingView 
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.content}

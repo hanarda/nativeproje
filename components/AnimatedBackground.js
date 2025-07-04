@@ -1,19 +1,18 @@
 // components/AnimatedBackground.js
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { View, Animated, StyleSheet, Dimensions } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
-export default function AnimatedBackground() {
-  // Create animated values for multiple shapes
-  const circle1Position = new Animated.ValueXY({ x: -100, y: -100 });
-  const circle2Position = new Animated.ValueXY({ x: width, y: height/3 });
-  const circle3Position = new Animated.ValueXY({ x: width/2, y: height });
-  
-  // Create animated values for opacity
-  const circle1Opacity = new Animated.Value(0);
-  const circle2Opacity = new Animated.Value(0);
-  const circle3Opacity = new Animated.Value(0);
+export default function AnimatedBackground(props) {
+  // useRef ile animated value'ları oluştur
+  const circle1Position = useRef(new Animated.ValueXY({ x: -100, y: -100 })).current;
+  const circle2Position = useRef(new Animated.ValueXY({ x: width, y: height/3 })).current;
+  const circle3Position = useRef(new Animated.ValueXY({ x: width/2, y: height })).current;
+
+  const circle1Opacity = useRef(new Animated.Value(0)).current;
+  const circle2Opacity = useRef(new Animated.Value(0)).current;
+  const circle3Opacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     // Animation sequence
@@ -88,7 +87,7 @@ export default function AnimatedBackground() {
   }, []);
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, props.style]}>
       <Animated.View
         style={[
           styles.circle,
