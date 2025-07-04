@@ -14,11 +14,21 @@ import ProfileScreen from './screens/ProfileScreen';
 import TestInstructionsScreen from './screens/TestInstructionsScreen';
 import TimerScreen from './screens/TimerScreen';
 import ProductConfirmationScreen from './screens/ProductConfirmationScreen';
+import { useFonts } from 'expo-font';
+import { Text, TextInput } from 'react-native';
 
 const Stack = createNativeStackNavigator();
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [fontsLoaded] = useFonts({
+    'Adara': require('./assets/fonts/Adara.otf'),
+  });
+
+  if (Text.defaultProps == null) Text.defaultProps = {};
+  if (TextInput.defaultProps == null) TextInput.defaultProps = {};
+  Text.defaultProps.style = { fontFamily: 'Adara' };
+  TextInput.defaultProps.style = { fontFamily: 'Adara' };
 
   useEffect(() => {
     const checkAuthStatus = async () => {
@@ -28,6 +38,10 @@ export default function App() {
 
     checkAuthStatus();
   }, []);
+
+  if (!fontsLoaded) {
+    return null;
+  }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

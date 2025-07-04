@@ -52,7 +52,7 @@ export default function TabNavigator({ navigation }) {
           title: 'Store'
         }}
       />
-      {/* <Tab.Screen 
+      <Tab.Screen 
         name="Profile" 
         component={ProfileScreen}
         options={{
@@ -61,7 +61,7 @@ export default function TabNavigator({ navigation }) {
           ),
           title: 'Profile'
         }}
-      /> */}
+      />
       <Tab.Screen 
         name="FAQ" 
         component={FAQScreen}
@@ -87,9 +87,8 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
     shadowRadius: 3,
-    height: 65,
-    paddingBottom: 8,
-
+    height: 85,
+    paddingBottom: 35,
   },
   header: {
     backgroundColor: '#8c52ff',
