@@ -164,41 +164,6 @@ export default function HistoryScreen({ navigation }) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Animated.View 
-        entering={FadeInDown.duration(800).springify()}
-        style={styles.statsContainer}
-      >
-        <View style={styles.statsRow}>
-          <TouchableOpacity style={styles.statCardWrapper}>
-            <View style={styles.statCard}>
-              <BlurView intensity={40} tint="light" style={styles.statCardContent}>
-                <View style={[styles.statIconContainer, { backgroundColor: 'rgba(139, 92, 246, 0.15)' }]}>
-                  <Feather name="camera" size={24} color="#8c52ff" />
-                </View>
-                <View style={styles.statTextContainer}>
-                  <Text style={styles.statValue}>{stats.totalTests}</Text>
-                  <Text style={styles.statTitle}>Total Tests</Text>
-                </View>
-              </BlurView>
-            </View>
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.statCardWrapper}>
-            <View style={styles.statCard}>
-              <BlurView intensity={40} tint="light" style={styles.statCardContent}>
-                <View style={[styles.statIconContainer, { backgroundColor: 'rgba(236, 72, 153, 0.15)' }]}>
-                  <Feather name="calendar" size={24} color="#EC4899" />
-                </View>
-                <View style={styles.statTextContainer}>
-                  <Text style={styles.statValue}>{stats.thisWeek}</Text>
-                  <Text style={styles.statTitle}>This Week</Text>
-                </View>
-              </BlurView>
-            </View>
-          </TouchableOpacity>
-        </View>
-      </Animated.View>
-
       <FlatList
         data={images}
         renderItem={renderImageCard}
@@ -206,8 +171,8 @@ export default function HistoryScreen({ navigation }) {
         contentContainerStyle={styles.listContainer}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
-            <Feather name="camera-off" size={48} color="#8c52ff" />
-            <Text style={styles.emptyText}>No images found</Text>
+            <Feather name="clipboard" size={48} color="#8c52ff" />
+            <Text style={styles.emptyText}>No tests found</Text>
             <Text style={styles.emptySubText}>Start by taking your first test</Text>
           </View>
         }

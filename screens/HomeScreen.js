@@ -235,7 +235,6 @@ export default function HomeScreen({ navigation }) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={{ fontFamily: 'Adara', fontSize: 32 }}>Font Test</Text>
       <Animated.ScrollView 
         style={styles.scrollView}
         onScroll={scrollHandler}
