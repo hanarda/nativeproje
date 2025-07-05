@@ -165,6 +165,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#8c52ff',
     fontStyle: 'italic',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   formContainer: {
     paddingHorizontal: 30,
@@ -177,6 +178,7 @@ const styles = StyleSheet.create({
     textShadowColor: 'rgba(0, 0, 0, 0.2)',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 4,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   input: {
     backgroundColor: 'rgba(255, 255, 255, 0.9)',
@@ -185,6 +187,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     marginBottom: 16,
     fontSize: 16,
+    fontFamily: 'Baloo2-ExtraBold',
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
@@ -216,6 +219,7 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 18,
     fontWeight: '600',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   forgotPasswordButton: {
     alignItems: 'center',
@@ -224,6 +228,7 @@ const styles = StyleSheet.create({
   forgotPasswordText: {
     color: '#8c52ff',
     fontSize: 14,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   signupContainer: {
     flexDirection: 'row',
@@ -233,11 +238,13 @@ const styles = StyleSheet.create({
   signupText: {
     color: '#8c52ff',
     fontSize: 14,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   signupLink: {
     color: '#8c52ff',
     fontSize: 14,
     fontWeight: '600',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   errorText: {
     color: '#FF3B30',
@@ -250,5 +257,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: '#FF3B30',
+    fontFamily: 'Baloo2-ExtraBold',
   },
 });

@@ -485,6 +485,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     color: '#6B7280',
     fontWeight: '600',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   nameText: {
     fontSize: 32,
@@ -492,6 +493,7 @@ const styles = StyleSheet.create({
     color: '#8c52ff',
     marginBottom: 12,
     letterSpacing: 0.5,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   lastTestContainer: {
     flexDirection: 'row',
@@ -512,6 +514,7 @@ const styles = StyleSheet.create({
     color: '#6B7280',
     fontSize: 14,
     fontWeight: '500',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   contentContainer: {
     padding: 20,
@@ -550,11 +553,13 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#1F2937',
     marginBottom: 8,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   cardText: {
     fontSize: 16,
     color: '#6B7280',
     lineHeight: 24,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   addButton: {
     borderRadius: 12,
@@ -578,6 +583,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     marginLeft: 8,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   infoSection: {
     marginTop: 30,
@@ -590,6 +596,7 @@ const styles = StyleSheet.create({
     color: '#1F2937',
     marginBottom: 24,
     letterSpacing: 0.5,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   tipContainer: {
     flexDirection: 'row',
@@ -615,6 +622,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     letterSpacing: 0.3,
     lineHeight: 24,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   chevron: {
     opacity: 0.6,
@@ -667,12 +675,14 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#6B7280',
     marginTop: 5,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   statValue: {
     fontSize: 24,
     fontWeight: 'bold',
     color: '#8c52ff',
     marginTop: 5,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   buttonGradient: {
     borderRadius: 12,

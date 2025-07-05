@@ -453,6 +453,7 @@ const styles = StyleSheet.create({
     color: '#1F2937',
     textAlign: 'center',
     letterSpacing: 0.5,
+    fontFamily: 'Baloo2-ExtraBold',
   },
 
   // Image Section Styles
@@ -510,6 +511,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '600',
     color: '#1F2937',
+    fontFamily: 'Baloo2-ExtraBold',
   },
 
   // Scale Bar Styles
@@ -551,6 +553,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#6B7280',
     fontWeight: '500',
+    fontFamily: 'Baloo2-ExtraBold',
   },
 
   // Similarity Indicator Styles
@@ -575,6 +578,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: '600',
     color: '#1F2937',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   circleContainer: {
     position: 'relative',
@@ -589,12 +593,14 @@ const styles = StyleSheet.create({
     fontSize: 38,
     fontWeight: 'bold',
     color: '#8c52ff',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   similarityLabel: {
     fontSize: 18,
     color: '#6B7280',
     fontWeight: '500',
     marginTop: 4,
+    fontFamily: 'Baloo2-ExtraBold',
   },
 
   // Comparison Styles
@@ -633,6 +639,7 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     color: '#8c52ff',
     fontWeight: '600',
+    fontFamily: 'Baloo2-ExtraBold',
   },
 
   analysisSection: {
@@ -666,12 +673,14 @@ const styles = StyleSheet.create({
   detailLabel: {
     fontSize: 16,
     color: '#4B5563',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   
   detailValue: {
     fontSize: 16,
     fontWeight: '600',
     color: '#1F2937',
+    fontFamily: 'Baloo2-ExtraBold',
   },
 
   header: {
@@ -757,6 +766,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '600',
     color: '#1F2937',
+    fontFamily: 'Baloo2-ExtraBold',
   },
 
   analysisScroll: {
@@ -805,6 +815,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#1F2937',
+    fontFamily: 'Baloo2-ExtraBold',
   },
 
   noAnalysisContainer: {
@@ -816,6 +827,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#6B7280',
     textAlign: 'center',
+    fontFamily: 'Baloo2-ExtraBold',
   },
 
   analysisDescription: {
@@ -823,11 +835,13 @@ const styles = StyleSheet.create({
     color: '#6B7280',
     textAlign: 'center',
     marginTop: 4,
+    fontFamily: 'Baloo2-ExtraBold',
   },
 
   loadingText: {
     marginTop: 8,
     fontSize: 14,
     color: '#6B7280',
-  }
+    fontFamily: 'Baloo2-ExtraBold',
+  },
 });

@@ -240,6 +240,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#1F2937',
     marginLeft: 12,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   content: {
     flex: 1,
@@ -265,6 +266,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#1F2937',
     marginBottom: 20,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   stepContainer: {
     marginBottom: 34,
@@ -292,16 +294,19 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 16,
     fontWeight: 'bold',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   stepTitle: {
     fontSize: 18,
     fontWeight: '600',
     color: '#1F2937',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   stepDescription: {
     fontSize: 16,
     color: '#6B7280',
     lineHeight: 24,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   takeTestButton: {
     backgroundColor: '#8c52ff',
@@ -328,6 +333,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     marginRight: 8,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   fabIcon: {
     position: 'absolute',

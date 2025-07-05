@@ -382,6 +382,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#1F2937',
     marginBottom: 12,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   modalText: {
     color: '#6B7280',
@@ -389,6 +390,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 24,
     lineHeight: 24,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   modalButtons: {
     flexDirection: 'row',
@@ -412,9 +414,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: 'white',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   modalButtonTextNo: {
     color: '#8c52ff',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   timerScreen: {
     flex: 1,
@@ -435,6 +439,7 @@ const styles = StyleSheet.create({
     fontSize: 48,
     fontWeight: 'bold',
     letterSpacing: 2,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   timerLabel: {
     color: '#8c52ff',
@@ -442,6 +447,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     marginTop: 8,
     opacity: 0.8,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   captureButton: {
     width: SCREEN_WIDTH - 48,
@@ -460,6 +466,7 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 16,
     fontWeight: '600',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   captureButtonActive: {
     backgroundColor: '#8c52ff',
@@ -475,5 +482,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     marginBottom: 20,
     lineHeight: 24,
+    fontFamily: 'Baloo2-ExtraBold',
   },
 }); 

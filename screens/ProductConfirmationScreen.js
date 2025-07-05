@@ -267,12 +267,14 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.7)',
     padding: 15,
     borderRadius: 10,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   text: {
     color: '#fff',
     fontSize: 18,
     textAlign: 'center',
     marginTop: 40,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   scanArea: {
     flex: 1,

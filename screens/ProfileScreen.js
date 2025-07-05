@@ -380,6 +380,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: 'bold',
     color: '#1F2937',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   backButton: {
     padding: 8,
@@ -415,6 +416,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#6B7280',
     marginBottom: 8,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   input: {
     backgroundColor: 'white',
@@ -423,6 +425,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     borderWidth: 1,
     borderColor: 'rgba(139, 92, 246, 0.2)',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   inputDisabled: {
     backgroundColor: 'rgba(255, 255, 255, 0.7)',
@@ -473,11 +476,13 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#1F2937',
     marginBottom: 8,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   feedbackSubtitle: {
     fontSize: 14,
     color: '#6B7280',
     marginBottom: 16,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   ratingContainer: {
     marginBottom: 16,
@@ -489,6 +494,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#1F2937',
     marginBottom: 12,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   sendButton: {
     backgroundColor: '#8c52ff',
@@ -501,6 +507,7 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 16,
     fontWeight: '600',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   profilePhotoContainer: {
     alignItems: 'center',
@@ -547,6 +554,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: 'bold',
     color: '#1F2937',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   selectContainer: {
     flexDirection: 'row',
@@ -571,6 +579,7 @@ const styles = StyleSheet.create({
     color: '#6B7280',
     fontSize: 14,
     fontWeight: '500',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   selectOptionTextSelected: {
     color: 'white',

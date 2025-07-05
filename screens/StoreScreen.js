@@ -248,10 +248,12 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#8c52ff',
     marginBottom: 8,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   headerSubtitle: {
     fontSize: 18,
     color: '#6B7280',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   content: {
     padding: 20,
@@ -296,16 +298,19 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#1F2937',
     marginBottom: 4,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   productQuantity: {
     fontSize: 16,
     color: '#6B7280',
     marginBottom: 4,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   productPrice: {
     fontSize: 20,
     fontWeight: 'bold',
     color: '#8c52ff',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   checkContainer: {
     width: 30,
@@ -322,6 +327,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#1F2937',
     marginBottom: 16,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   featureItem: {
     flexDirection: 'row',
@@ -332,6 +338,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#6B7280',
     marginLeft: 12,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   addButton: {
     borderRadius: 12,
@@ -359,6 +366,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     marginLeft: 8,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   mapContainer: {
     padding: 20,
@@ -380,6 +388,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#1F2937',
     marginBottom: 16,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   mapWrapper: {
     height: 200,
@@ -421,6 +430,7 @@ const styles = StyleSheet.create({
     color: '#1F2937',
     marginLeft: 12,
     fontWeight: '500',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   visitButton: {
     paddingHorizontal: 16,
@@ -431,5 +441,6 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 14,
     fontWeight: '500',
+    fontFamily: 'Baloo2-ExtraBold',
   },
 }); 

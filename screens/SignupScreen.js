@@ -280,11 +280,13 @@ const styles = StyleSheet.create({
     textShadowColor: 'rgba(0, 0, 0, 0.2)',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 4,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   subHeaderText: {
     fontSize: 16,
     color: '#8c52ff',
     fontStyle: 'italic',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   formContainer: {
     paddingHorizontal: 30,
@@ -296,6 +298,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     marginBottom: 16,
     fontSize: 16,
+    fontFamily: 'Baloo2-ExtraBold',
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
@@ -327,6 +330,7 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 18,
     fontWeight: '600',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   loginContainer: {
     flexDirection: 'row',
@@ -336,11 +340,13 @@ const styles = StyleSheet.create({
   loginText: {
     color: '#8c52ff',
     fontSize: 14,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   loginLink: {
     color: '#8c52ff',
     fontSize: 14,
     fontWeight: '600',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   errorText: {
     color: '#DC2626',
@@ -353,6 +359,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     borderWidth: 1,
     borderColor: '#FCA5A5',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   modalContainer: {
     flex: 1,
@@ -374,6 +381,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     textAlign: 'center',
     color: '#8c52ff',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   modalScroll: {
     maxHeight: 300,
@@ -383,6 +391,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     marginBottom: 20,
     color: '#4B5563',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   modalButtons: {
     flexDirection: 'row',
@@ -406,6 +415,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 16,
     fontWeight: '600',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   genderContainer: {
     flexDirection: 'row',
@@ -430,6 +440,7 @@ const styles = StyleSheet.create({
     color: '#4B5563',
     fontSize: 14,
     fontWeight: '500',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   genderOptionTextSelected: {
     color: '#FFFFFF',

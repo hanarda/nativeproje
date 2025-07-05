@@ -168,11 +168,13 @@ const styles = StyleSheet.create({
     color: '#8c52ff',
     marginBottom: 12,
     letterSpacing: 0.5,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   headerSubtitle: {
     fontSize: 16,
     color: '#6B7280',
     lineHeight: 24,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   faqContainer: {
     padding: 20,
@@ -213,6 +215,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#1F2937',
     marginRight: 12,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   answerContainer: {
     marginTop: 16,
@@ -225,5 +228,6 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: '#6B7280',
     paddingLeft: 52, // Aligns with question text (icon width + margin)
+    fontFamily: 'Baloo2-ExtraBold',
   },
 }); 

@@ -461,6 +461,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: 'bold',
     textAlign: 'center',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   previewImageContainer: {
     flex: 1,
@@ -489,6 +490,7 @@ const styles = StyleSheet.create({
     color: 'white',
     textAlign: 'center',
     fontSize: 14,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   previewButtons: {
     flexDirection: 'row',
@@ -516,6 +518,7 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 16,
     fontWeight: '600',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   loadingContainer: {
     flex: 1,
@@ -528,6 +531,7 @@ const styles = StyleSheet.create({
     marginTop: 15,
     fontSize: 16,
     fontWeight: '500',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   sideIndicator: {
     position: 'absolute',
@@ -540,7 +544,8 @@ const styles = StyleSheet.create({
     textShadowColor: 'rgba(0, 0, 0, 0.75)',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 5,
-    zIndex: 1
+    zIndex: 1,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   cornerTL: {
     display: 'none',
@@ -566,7 +571,8 @@ const styles = StyleSheet.create({
     textShadowColor: 'rgba(0, 0, 0, 0.75)',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 5,
-    zIndex: 1
+    zIndex: 1,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   sideConfirmation: {
     color: 'white',
@@ -578,5 +584,6 @@ const styles = StyleSheet.create({
     textShadowColor: 'rgba(0, 0, 0, 0.75)',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 5,
+    fontFamily: 'Baloo2-ExtraBold',
   },
 });

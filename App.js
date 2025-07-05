@@ -22,13 +22,13 @@ const Stack = createNativeStackNavigator();
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [fontsLoaded] = useFonts({
-    'Baloo-ExtraBold': require('./assets/fonts/Baloo2-ExtraBold.ttf'),
+    'Baloo2-ExtraBold': require('./assets/fonts/Baloo2-ExtraBold.ttf'),
   });
 
   if (Text.defaultProps == null) Text.defaultProps = {};
   if (TextInput.defaultProps == null) TextInput.defaultProps = {};
-  Text.defaultProps.style = { fontFamily: 'Baloo-ExtraBold' };
-  TextInput.defaultProps.style = { fontFamily: 'Baloo-ExtraBold' };
+  Text.defaultProps.style = { fontFamily: 'Baloo2-ExtraBold' };
+  TextInput.defaultProps.style = { fontFamily: 'Baloo2-ExtraBold' };
 
   useEffect(() => {
     const checkAuthStatus = async () => {

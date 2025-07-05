@@ -273,11 +273,13 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     color: '#1a1a1a',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   timeText: {
     fontSize: 14,
     color: '#666',
     marginTop: 2,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   resultContainer: {
     flexDirection: 'row',
@@ -287,11 +289,13 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#666',
     fontWeight: '500',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   resultValue: {
     fontSize: 16,
     color: '#8c52ff',
     fontWeight: '700',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   cardFooter: {
     marginTop: 16,
@@ -324,6 +328,7 @@ const styles = StyleSheet.create({
     color: '#666',
     fontSize: 16,
     fontWeight: '600',
+    fontFamily: 'Baloo2-ExtraBold',
   },
   loadingContainer: {
     flex: 1,
@@ -342,11 +347,13 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#1a1a1a',
     marginTop: 20,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   emptySubText: {
     fontSize: 16,
     color: '#6B7280',
     marginTop: 8,
+    fontFamily: 'Baloo2-ExtraBold',
   },
   loadingOverlay: {
     position: 'absolute',
