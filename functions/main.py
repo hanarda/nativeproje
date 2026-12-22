@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 from PIL import Image
 import firebase_admin
-from firebase_admin import credentials, storage, firestore
+from firebase_admin import storage, firestore
 from firebase_functions import https_fn, options
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
@@ -16,8 +16,7 @@ from sklearn.cluster import KMeans
 
 if not firebase_admin._apps:
     print("Initializing Firebase Admin SDK...")
-    cred = credentials.Certificate('./morcares-c6a44-firebase-adminsdk-fbsvc-62ff283d99.json')
-    firebase_admin.initialize_app(cred, {
+    firebase_admin.initialize_app(options={
         'storageBucket': 'morcares-c6a44.firebasestorage.app'
     })
     print("Firebase Admin initialized.")
