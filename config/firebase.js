@@ -2,15 +2,21 @@
 import { initializeApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
+import Constants from 'expo-constants';
 
+const extra = Constants.expoConfig?.extra ?? {};
 const firebaseConfig = {
-  apiKey: "AIzaSyAAXUxXeajxsQH1aiwgTqC_mwiYVRIqO9Y",
-  authDomain: "morcares-46ab4.firebaseapp.com",
-  projectId: "morcares-46ab4",
-  storageBucket: "morcares-46ab4.firebasestorage.app",
-  messagingSenderId: "901151955178",
-  appId: "1:901151955178:web:a579cf4b10fe62dab91f93"
+  apiKey: extra.firebaseApiKey ?? '',
+  authDomain: extra.firebaseAuthDomain ?? '',
+  projectId: extra.firebaseProjectId ?? '',
+  storageBucket: extra.firebaseStorageBucket ?? '',
+  messagingSenderId: extra.firebaseMessagingSenderId ?? '',
+  appId: extra.firebaseAppId ?? '',
 };
+
+if (!firebaseConfig.apiKey) {
+  throw new Error('Missing FIREBASE_API_KEY. Set it in your local environment before starting the app.');
+}
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
